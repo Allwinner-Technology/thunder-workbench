@@ -1,0 +1,3653 @@
+{
+  "cargo:adb_client@3.2.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/cocool97/adb_client",
+    "author": "Corentin LIAUD"
+  },
+  "cargo:adler2@2.0.1": {
+    "licenses": "0BSD OR MIT OR Apache-2.0",
+    "repository": "https://github.com/oyvindln/adler2",
+    "author": "Jonas Schievink <jonasschievink@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>"
+  },
+  "cargo:aead@0.6.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:aes@0.9.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/block-ciphers",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:aes-gcm@0.11.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/AEADs",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:aho-corasick@1.1.5": {
+    "licenses": "Unlicense OR MIT",
+    "repository": "https://github.com/BurntSushi/aho-corasick",
+    "author": "Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:android_system_properties@0.1.6": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:anstream@1.0.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-cli/anstyle.git"
+  },
+  "cargo:anstyle@1.0.14": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-cli/anstyle.git"
+  },
+  "cargo:anstyle-parse@1.0.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-cli/anstyle.git"
+  },
+  "cargo:anstyle-query@1.1.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-cli/anstyle.git"
+  },
+  "cargo:anstyle-wincon@3.0.11": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-cli/anstyle.git"
+  },
+  "cargo:anyhow@1.0.104": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/anyhow",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:arc-swap@1.9.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/vorner/arc-swap",
+    "author": "Michal 'vorner' Vaner <vorner@vorner.cz>"
+  },
+  "cargo:argon2@0.6.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/password-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:arrayvec@0.7.8": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bluss/arrayvec",
+    "author": "bluss"
+  },
+  "cargo:asn1-rs@0.7.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticata/asn1-rs.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:asn1-rs-derive@0.6.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticata/asn1-rs.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:asn1-rs-impl@0.2.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/rusticata/asn1-rs.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:async-trait@0.1.92": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/async-trait",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:atomic-waker@1.1.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/smol-rs/atomic-waker",
+    "author": "Stjepan Glavina <stjepang@gmail.com>; Contributors to futures-rs"
+  },
+  "cargo:autocfg@1.5.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/cuviper/autocfg",
+    "author": "Josh Stone <cuviper@gmail.com>"
+  },
+  "cargo:aws-lc-rs@1.18.2": {
+    "licenses": "ISC AND (Apache-2.0 OR ISC)",
+    "repository": "https://github.com/aws/aws-lc-rs",
+    "author": "AWS-LibCrypto"
+  },
+  "cargo:aws-lc-sys@0.46.0": {
+    "licenses": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+    "repository": "https://github.com/aws/aws-lc-rs",
+    "author": "AWS-LC"
+  },
+  "cargo:axum@0.8.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/axum"
+  },
+  "cargo:axum-core@0.5.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/axum"
+  },
+  "cargo:axum-server@0.8.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/programatik29/axum-server",
+    "author": "Programatik <programatik29@gmail.com>; Adi Salimgereev <adisalimgereev@gmail.com>"
+  },
+  "cargo:base16ct@1.0.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:base64@0.22.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/marshallpierce/rust-base64",
+    "author": "Marshall Pierce <marshall@mpierce.org>"
+  },
+  "cargo:base64@0.23.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/marshallpierce/rust-base64",
+    "author": "Marshall Pierce <marshall@mpierce.org>"
+  },
+  "cargo:base64ct@1.8.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:bcrypt-pbkdf@0.11.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/password-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:bindgen@0.65.1": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/rust-lang/rust-bindgen",
+    "author": "Jyun-Yan You <jyyou.tw@gmail.com>; Emilio Cobos Álvarez <emilio@crisal.io>; Nick Fitzgerald <fitzgen@gmail.com>; The Servo project developers"
+  },
+  "cargo:bit-vec@0.9.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/contain-rs/bit-vec",
+    "author": "Alexis Beingessner <a.beingessner@gmail.com>"
+  },
+  "cargo:bitflags@1.3.2": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/bitflags/bitflags",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:bitflags@2.13.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bitflags/bitflags",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:blake2@0.11.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:block@0.1.6": {
+    "licenses": "MIT",
+    "repository": "http://github.com/SSheldon/rust-block",
+    "author": "Steven Sheldon"
+  },
+  "cargo:block-buffer@0.10.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:block-buffer@0.12.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:block-padding@0.4.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:blowfish@0.10.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/block-ciphers",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:bumpalo@3.20.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/fitzgen/bumpalo",
+    "author": "Nick Fitzgerald <fitzgen@gmail.com>"
+  },
+  "cargo:bytemuck@1.25.2": {
+    "licenses": "Zlib OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "author": "Lokathor <zefria@gmail.com>"
+  },
+  "cargo:byteorder@1.5.0": {
+    "licenses": "Unlicense OR MIT",
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "author": "Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:byteorder-lite@0.1.0": {
+    "licenses": "Unlicense OR MIT",
+    "repository": "https://github.com/image-rs/byteorder-lite"
+  },
+  "cargo:bytes@1.12.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/bytes",
+    "author": "Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:cbc@0.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/block-modes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:cc@1.10.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cc-rs"
+  },
+  "cargo:cexpr@0.6.0": {
+    "licenses": "Apache-2.0/MIT",
+    "repository": "https://github.com/jethrogb/rust-cexpr",
+    "author": "Jethro Beekman <jethro@jbeekman.nl>"
+  },
+  "cargo:cfg-if@0.1.10": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/alexcrichton/cfg-if",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:cfg-if@1.0.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:cfg_aliases@0.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/katharostech/cfg_aliases",
+    "author": "Zicklag <zicklag@katharostech.com>"
+  },
+  "cargo:cfg_aliases@0.2.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/katharostech/cfg_aliases",
+    "author": "Zicklag <zicklag@katharostech.com>"
+  },
+  "cargo:chacha20@0.10.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/stream-ciphers",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:chacha20poly1305@0.11.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/AEADs",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:chrono@0.4.45": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/chronotope/chrono"
+  },
+  "cargo:cipher@0.5.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:clang-sys@1.9.1": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/KyleMayes/clang-sys",
+    "author": "Kyle Mayes <kyle@mayeses.com>"
+  },
+  "cargo:clap@4.6.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/clap-rs/clap"
+  },
+  "cargo:clap_builder@4.6.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/clap-rs/clap"
+  },
+  "cargo:clap_derive@4.6.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/clap-rs/clap"
+  },
+  "cargo:clap_lex@1.1.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/clap-rs/clap"
+  },
+  "cargo:cmake@0.1.58": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cmake-rs",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:cmov@0.5.4": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:cocoa@0.20.2": {
+    "licenses": "MIT / Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:cocoa-foundation@0.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:colorchoice@1.0.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-cli/anstyle.git"
+  },
+  "cargo:combine@4.6.9": {
+    "licenses": "MIT"
+  },
+  "cargo:const-oid@0.9.6": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/const-oid",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:const-oid@0.10.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:core-foundation@0.7.0": {
+    "licenses": "MIT / Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-foundation@0.9.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-foundation@0.10.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-foundation-sys@0.7.0": {
+    "licenses": "MIT / Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-foundation-sys@0.8.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-graphics@0.19.2": {
+    "licenses": "MIT / Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-graphics-types@0.2.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/core-foundation-rs",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:core-media-sys@0.1.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/luozijun/rust-core-media-sys",
+    "author": "luozijun <luozijun.assistant@gmail.com>"
+  },
+  "cargo:core-video-sys@0.1.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/luozijun/rust-core-video-sys",
+    "author": "luozijun <luozijun.assistant@gmail.com>; michael.laifx <cihv2@163.com>"
+  },
+  "cargo:core_detect@1.0.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/thomcc/core_detect",
+    "author": "Thom Chiovoloni <chiovolonit@gmail.com>"
+  },
+  "cargo:cpubits@0.1.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:cpufeatures@0.2.17": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:cpufeatures@0.3.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:crc32fast@1.5.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "author": "Sam Rijs <srijs@airpost.net>; Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:crypto-bigint@0.7.5": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/crypto-bigint",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:crypto-common@0.1.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:crypto-common@0.2.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:crypto-primes@0.7.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/entropyxyz/crypto-primes"
+  },
+  "cargo:ctr@0.10.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/block-modes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:ctutils@0.4.5": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:curve25519-dalek@5.0.0": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+    "author": "Isis Lovecruft <isis@patternsinthevoid.net>; Henry de Valence <hdevalence@hdevalence.ca>"
+  },
+  "cargo:curve25519-dalek-derive@0.1.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek"
+  },
+  "cargo:darling@0.24.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/TedDriggs/darling",
+    "author": "Ted Driggs <ted.driggs@outlook.com>"
+  },
+  "cargo:darling_core@0.24.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/TedDriggs/darling",
+    "author": "Ted Driggs <ted.driggs@outlook.com>"
+  },
+  "cargo:darling_macro@0.24.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/TedDriggs/darling",
+    "author": "Ted Driggs <ted.driggs@outlook.com>"
+  },
+  "cargo:data-encoding@2.11.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/ia0/data-encoding"
+  },
+  "cargo:delegate@0.13.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/kobzol/rust-delegate",
+    "author": "Godfrey Chan <godfreykfc@gmail.com>; Jakub Beránek <berykubik@gmail.com>"
+  },
+  "cargo:der@0.7.10": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/der",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:der@0.8.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:der-parser@10.0.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticata/der-parser.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:deranged@0.5.9": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jhpratt/deranged",
+    "author": "Jacob Pratt <jacob@jhpratt.dev>"
+  },
+  "cargo:des@0.9.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/block-ciphers",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:digest@0.10.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:digest@0.11.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:dingtalk-stream@0.1.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/spensercai/dingtalk-stream-sdk-rs"
+  },
+  "cargo:dirs@6.0.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/soc/dirs-rs",
+    "author": "Simon Ochsenreither <simon@ochsenreither.de>"
+  },
+  "cargo:dirs-sys@0.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dirs-dev/dirs-sys-rs",
+    "author": "Simon Ochsenreither <simon@ochsenreither.de>"
+  },
+  "cargo:displaydoc@0.2.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/yaahc/displaydoc",
+    "author": "Jane Lusby <jlusby@yaah.dev>"
+  },
+  "cargo:downcast-rs@1.2.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/marcianx/downcast-rs",
+    "author": "Ashish Myles <marcianx@gmail.com>; Runji Wang <wangrunji0408@163.com>"
+  },
+  "cargo:dunce@1.0.5": {
+    "licenses": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "repository": "https://gitlab.com/kornelski/dunce",
+    "author": "Kornel <kornel@geekhood.net>"
+  },
+  "cargo:dyn-clone@1.0.20": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/dyn-clone",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:ecdsa@0.17.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/signatures",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:ed25519@3.0.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/signatures",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:ed25519-dalek@3.0.0": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek",
+    "author": "isis lovecruft <isis@patternsinthevoid.net>; Tony Arcieri <bascule@gmail.com>; Michael Rosenberg <michael@mrosenberg.pub>"
+  },
+  "cargo:either@1.19.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rayon-rs/either"
+  },
+  "cargo:elliptic-curve@0.14.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:email-encoding@0.4.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/lettre/email-encoding"
+  },
+  "cargo:email_address@0.2.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/johnstonskj/rust-email_address.git",
+    "author": "Simon Johnston <johnstonskj@gmail.com>"
+  },
+  "cargo:encoding_rs@0.8.42": {
+    "licenses": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "repository": "https://github.com/hsivonen/encoding_rs",
+    "author": "Henri Sivonen <hsivonen@hsivonen.fi>"
+  },
+  "cargo:enum_dispatch@0.3.13": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://gitlab.com/antonok/enum_dispatch",
+    "author": "Anton Lazarev <https://antonok.com>"
+  },
+  "cargo:equivalent@1.0.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/indexmap-rs/equivalent"
+  },
+  "cargo:errno@0.3.14": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/lambda-fairy/rust-errno",
+    "author": "Chris Wong <lambda.fairy@gmail.com>; Dan Gohman <dev@sunfishcode.online>"
+  },
+  "cargo:fallible-iterator@0.3.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/sfackler/rust-fallible-iterator",
+    "author": "Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:fallible-streaming-iterator@0.1.9": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/sfackler/fallible-streaming-iterator",
+    "author": "Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:fastrand@2.5.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/smol-rs/fastrand",
+    "author": "Stjepan Glavina <stjepang@gmail.com>"
+  },
+  "cargo:fdeflate@0.3.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/fdeflate",
+    "author": "The image-rs Developers"
+  },
+  "cargo:ff@0.14.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/zkcrypto/ff",
+    "author": "Sean Bowe <ewillbefull@gmail.com>; Jack Grigg <thestr4d@gmail.com>"
+  },
+  "cargo:fiat-crypto@0.3.0": {
+    "licenses": "MIT OR Apache-2.0 OR BSD-1-Clause",
+    "repository": "https://github.com/mit-plv/fiat-crypto",
+    "author": "Fiat Crypto library authors <jgross@mit.edu>"
+  },
+  "cargo:filedescriptor@0.8.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wezterm/wezterm",
+    "author": "Wez Furlong"
+  },
+  "cargo:find-msvc-tools@0.1.15": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cc-rs"
+  },
+  "cargo:flate2@1.1.10": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/flate2-rs",
+    "author": "Alex Crichton <alex@alexcrichton.com>; Josh Triplett <josh@joshtriplett.org>"
+  },
+  "cargo:flume@0.11.1": {
+    "licenses": "Apache-2.0/MIT",
+    "repository": "https://github.com/zesterer/flume",
+    "author": "Joshua Barretto <joshua.s.barretto@gmail.com>"
+  },
+  "cargo:fnv@1.0.7": {
+    "licenses": "Apache-2.0 / MIT",
+    "repository": "https://github.com/servo/rust-fnv",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:foldhash@0.2.0": {
+    "licenses": "Zlib",
+    "repository": "https://github.com/orlp/foldhash",
+    "author": "Orson Peters <orsonpeters@gmail.com>"
+  },
+  "cargo:foreign-types@0.3.2": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/sfackler/foreign-types",
+    "author": "Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:foreign-types-shared@0.1.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/sfackler/foreign-types",
+    "author": "Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:form_urlencoded@1.2.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-url",
+    "author": "The rust-url developers"
+  },
+  "cargo:fs-err@3.3.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/andrewhickman/fs-err",
+    "author": "Andrew Hickman <andrew.hickman1@sky.com>"
+  },
+  "cargo:fs_extra@1.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/webdesus/fs_extra",
+    "author": "Denis Kurilenko <webdesus@gmail.com>"
+  },
+  "cargo:futures@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-channel@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-core@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-executor@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-io@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-macro@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-sink@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-task@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:futures-util@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/futures-rs"
+  },
+  "cargo:generic-array@0.14.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/fizyk20/generic-array.git",
+    "author": "Bartłomiej Kamiński <fizyk20@gmail.com>; Aaron Trent <novacrazy@gmail.com>"
+  },
+  "cargo:generic-array@1.4.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/fizyk20/generic-array.git",
+    "author": "Bartłomiej Kamiński <fizyk20@gmail.com>; Aaron Trent <novacrazy@gmail.com>"
+  },
+  "cargo:getrandom@0.2.17": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/getrandom",
+    "author": "The Rand Project Developers"
+  },
+  "cargo:getrandom@0.3.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/getrandom",
+    "author": "The Rand Project Developers"
+  },
+  "cargo:getrandom@0.4.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/getrandom",
+    "author": "The Rand Project Developers"
+  },
+  "cargo:ghash@0.6.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/universal-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:glob@0.3.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/glob",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:group@0.14.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/zkcrypto/group",
+    "author": "Sean Bowe <ewillbefull@gmail.com>; Jack Grigg <jack@z.cash>"
+  },
+  "cargo:h2@0.4.20": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hyperium/h2",
+    "author": "Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:hashbrown@0.16.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:hashbrown@0.17.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/hashbrown"
+  },
+  "cargo:hashlink@0.12.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/djc/hashlink"
+  },
+  "cargo:heck@0.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/withoutboats/heck"
+  },
+  "cargo:hex@0.4.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/KokaKiwi/rust-hex",
+    "author": "KokaKiwi <kokakiwi@kokakiwi.net>"
+  },
+  "cargo:hex-literal@1.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:hidapi@2.6.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/ruabmbua/hidapi-rs",
+    "author": "Roland Ruckerbauer <mail@ruabmbua.dev>; Osspial <osspial@gmail.com>; Artyom Pavlov <newpavlov@gmail.com>; mberndt123; niklasad1; Stefan Kerkmann"
+  },
+  "cargo:hkdf@0.13.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/KDFs/",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:hmac@0.13.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/MACs",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:home@0.5.12": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cargo",
+    "author": "Brian Anderson <andersrb@gmail.com>"
+  },
+  "cargo:hostname@0.4.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/djc/hostname"
+  },
+  "cargo:http@1.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/hyperium/http",
+    "author": "Alex Crichton <alex@alexcrichton.com>; Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:http-body@1.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hyperium/http-body",
+    "author": "Carl Lerche <me@carllerche.com>; Lucio Franco <luciofranco14@gmail.com>; Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:http-body-util@0.1.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hyperium/http-body",
+    "author": "Carl Lerche <me@carllerche.com>; Lucio Franco <luciofranco14@gmail.com>; Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:http-range-header@0.4.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/MarcusGrass/parse-range-headers"
+  },
+  "cargo:httparse@1.10.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/seanmonstar/httparse",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:httpdate@1.0.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/pyfisch/httpdate",
+    "author": "Pyfisch <pyfisch@posteo.org>"
+  },
+  "cargo:hybrid-array@0.4.15": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hybrid-array",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:hyper@1.12.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hyperium/hyper",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:hyper-rustls@0.27.10": {
+    "licenses": "Apache-2.0 OR ISC OR MIT",
+    "repository": "https://github.com/rustls/hyper-rustls"
+  },
+  "cargo:hyper-util@0.1.21": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hyperium/hyper-util",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:iana-time-zone@0.1.65": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/strawlab/iana-time-zone",
+    "author": "Andrew Straw <strawman@astraw.com>; René Kijewski <rene.kijewski@fu-berlin.de>; Ryan Lopopolo <rjl@hyperbo.la>"
+  },
+  "cargo:iana-time-zone-haiku@0.1.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/strawlab/iana-time-zone",
+    "author": "René Kijewski <crates.io@k6i.de>"
+  },
+  "cargo:icu_collections@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:icu_locale_core@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:icu_normalizer@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:icu_normalizer_data@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:icu_properties@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:icu_properties_data@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:icu_provider@2.4.0": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:ident_case@1.0.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/TedDriggs/ident_case",
+    "author": "Ted Driggs <ted.driggs@outlook.com>"
+  },
+  "cargo:idna@1.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-url/",
+    "author": "The rust-url developers"
+  },
+  "cargo:idna_adapter@1.2.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/idna_adapter",
+    "author": "The rust-url developers"
+  },
+  "cargo:if-addrs@0.15.0": {
+    "licenses": "MIT OR BSD-3-Clause",
+    "repository": "https://github.com/messense/if-addrs",
+    "author": "MaidSafe Developers <dev@maidsafe.net>; Messense Lv <messense@icloud.com>"
+  },
+  "cargo:image@0.25.10": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image",
+    "author": "The image-rs Developers"
+  },
+  "cargo:indexmap@2.14.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/indexmap-rs/indexmap"
+  },
+  "cargo:inout@0.2.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:io-kit-sys@0.4.1": {
+    "licenses": "MIT / Apache-2.0",
+    "repository": "https://github.com/jtakakura/io-kit-rs",
+    "author": "Junji Takakura <j.takakura@gmail.com>"
+  },
+  "cargo:io-kit-sys@0.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jtakakura/io-kit-rs",
+    "author": "Junji Takakura <j.takakura@gmail.com>"
+  },
+  "cargo:ipnet@2.12.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/krisprice/ipnet",
+    "author": "Kris Price <kris@krisprice.nz>"
+  },
+  "cargo:is_terminal_polyfill@1.70.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/polyfill-rs/is_terminal_polyfill"
+  },
+  "cargo:itoa@1.0.18": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/itoa",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:jni@0.22.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jni-rs/jni-rs",
+    "author": "jni team"
+  },
+  "cargo:jni-macros@0.22.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jni-rs/jni-rs"
+  },
+  "cargo:jni-sys@0.4.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jni-rs/jni-sys",
+    "author": "Steven Fackler <sfackler@gmail.com>; Robert Bragg <robert@sixbynine.org>"
+  },
+  "cargo:jni-sys-macros@0.4.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jni-rs/jni-sys",
+    "author": "Robert Bragg <robert@sixbynine.org>"
+  },
+  "cargo:jobserver@0.1.35": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/jobserver-rs",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:js-sys@0.3.106": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:keccak@0.2.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/sponges",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:kem@0.3.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:lazy_static@1.5.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang-nursery/lazy-static.rs",
+    "author": "Marvin Löbel <loebel.marvin@gmail.com>"
+  },
+  "cargo:lazycell@1.3.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/indiv0/lazycell",
+    "author": "Alex Crichton <alex@alexcrichton.com>; Nikita Pekin <contact@nikitapek.in>"
+  },
+  "cargo:lettre@0.11.23": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lettre/lettre",
+    "author": "Alexis Mousset <contact@amousset.me>; Paolo Barbolini <paolo@paolo565.org>"
+  },
+  "cargo:libc@0.2.191": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/libc"
+  },
+  "cargo:libloading@0.8.9": {
+    "licenses": "ISC",
+    "repository": "https://github.com/nagisa/rust_libloading/",
+    "author": "Simonas Kazlauskas <libloading@kazlauskas.me>"
+  },
+  "cargo:libm@0.2.16": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rust-lang/compiler-builtins",
+    "author": "Alex Crichton <alex@alexcrichton.com>; Amanieu d'Antras <amanieu@gmail.com>; Jorge Aparicio <japaricious@gmail.com>; Trevor Gross <tg@trevorgross.com>"
+  },
+  "cargo:libredox@0.1.25": {
+    "licenses": "MIT"
+  },
+  "cargo:libsqlite3-sys@0.38.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rusqlite/rusqlite",
+    "author": "The rusqlite developers"
+  },
+  "cargo:linux-raw-sys@0.4.15": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/sunfishcode/linux-raw-sys",
+    "author": "Dan Gohman <dev@sunfishcode.online>"
+  },
+  "cargo:linux-raw-sys@0.12.1": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/sunfishcode/linux-raw-sys",
+    "author": "Dan Gohman <dev@sunfishcode.online>"
+  },
+  "cargo:litemap@0.8.3": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:lock_api@0.4.14": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:lock_api@0.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:log@0.4.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/log",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:lru-slab@0.1.3": {
+    "licenses": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/Ralith/lru-slab",
+    "author": "Benjamin Saunders <ben.e.saunders@gmail.com>"
+  },
+  "cargo:mach2@0.4.3": {
+    "licenses": "BSD-2-Clause OR MIT OR Apache-2.0",
+    "repository": "https://github.com/JohnTitor/mach2"
+  },
+  "cargo:mach2@0.5.0": {
+    "licenses": "BSD-2-Clause OR MIT OR Apache-2.0",
+    "repository": "https://github.com/JohnTitor/mach2"
+  },
+  "cargo:malloc_buf@0.0.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/SSheldon/malloc_buf",
+    "author": "Steven Sheldon"
+  },
+  "cargo:matchers@0.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hawkw/matchers",
+    "author": "Eliza Weisman <eliza@buoyant.io>"
+  },
+  "cargo:matchit@0.8.4": {
+    "licenses": "MIT AND BSD-3-Clause",
+    "repository": "https://github.com/ibraheemdev/matchit",
+    "author": "Ibraheem Ahmed <ibraheem@ibraheem.ca>"
+  },
+  "cargo:md5@0.8.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/stainless-steel/md5",
+    "author": "Daniel McKenna <danielmckenna93@gmail.com>; Ivan Ukhov <ivan.ukhov@gmail.com>; Kamal Ahmad <shibe@openmailbox.org>; Konstantin Stepanov <milezv@gmail.com>; Lukas Kalbertodt <lukas.kalbertodt@gmail.com>; Nathan Musoke <nathan.musoke@gmail.com>; Scott Mabin <scott@mabez.dev>; Tony Arcieri <bascule@gmail.com>; Wim de With <register@dewith.io>; Yosef Dinerstein <yosefdi@gmail.com>"
+  },
+  "cargo:memchr@2.8.3": {
+    "licenses": "Unlicense OR MIT",
+    "repository": "https://github.com/BurntSushi/memchr",
+    "author": "Andrew Gallant <jamslam@gmail.com>; bluss"
+  },
+  "cargo:metal@0.18.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/gfx-rs/metal-rs",
+    "author": "GFX Developers"
+  },
+  "cargo:mime@0.3.17": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/hyperium/mime",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:mime_guess@2.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/abonander/mime_guess",
+    "author": "Austin Bonander <austin.bonander@gmail.com>"
+  },
+  "cargo:minimal-lexical@0.2.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/Alexhuszagh/minimal-lexical",
+    "author": "Alex Huszagh <ahuszagh@gmail.com>"
+  },
+  "cargo:miniz_oxide@0.8.9": {
+    "licenses": "MIT OR Zlib OR Apache-2.0",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "author": "Frommi <daniil.liferenko@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>; Rich Geldreich richgel99@gmail.com"
+  },
+  "cargo:miniz_oxide@0.9.1": {
+    "licenses": "MIT OR Zlib OR Apache-2.0",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "author": "Frommi <daniil.liferenko@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>; Rich Geldreich richgel99@gmail.com"
+  },
+  "cargo:mio@1.2.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/mio",
+    "author": "Carl Lerche <me@carllerche.com>; Thomas de Zeeuw <thomasdezeeuw@gmail.com>; Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:mio-serial@5.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/berkowski/mio-serial",
+    "author": "Zac Berkowitz <zac.berkowitz@gmail.com>"
+  },
+  "cargo:ml-kem@0.3.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/KEMs"
+  },
+  "cargo:module-lattice@0.2.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/KEMs"
+  },
+  "cargo:moxcms@0.8.1": {
+    "licenses": "BSD-3-Clause OR Apache-2.0",
+    "repository": "https://github.com/awxkee/moxcms.git",
+    "author": "Radzivon Bartoshyk"
+  },
+  "cargo:mozjpeg@0.10.13": {
+    "licenses": "IJG",
+    "repository": "https://github.com/ImageOptim/mozjpeg-rust",
+    "author": "Kornel <kornel@geekhood.net>"
+  },
+  "cargo:mozjpeg-sys@2.2.3": {
+    "licenses": "IJG AND Zlib AND BSD-3-Clause",
+    "repository": "https://github.com/kornelski/mozjpeg-sys.git",
+    "author": "Kornel <kornel@geekhood.net>"
+  },
+  "cargo:multer@3.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rwf2/multer",
+    "author": "Rousan Ali <hello@rousan.io>"
+  },
+  "cargo:multiversion_no_op@1.0.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/multiversion_no_op",
+    "author": "Henri Sivonen <hsivonen@hsivonen.fi>"
+  },
+  "cargo:nanorand@0.7.0": {
+    "licenses": "Zlib",
+    "repository": "https://github.com/Absolucy/nanorand-rs",
+    "author": "Lucy <lucy@absolucy.moe>"
+  },
+  "cargo:nasm-rs@0.3.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/medek/nasm-rs",
+    "author": "Allen Goodman <allen@goodman.io>; Gavin Massey <mdk@mystacktrace.org>; Jerome Rasky <jyrome.112@gmail.com>; Justinas Stankevičius <justinas@users.noreply.github.com>; Kornel Lesinski <kornel@geekhood.net>"
+  },
+  "cargo:native-tls@0.2.18": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-native-tls/rust-native-tls",
+    "author": "Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:nix@0.26.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nix-rust/nix",
+    "author": "The nix-rust Project Developers"
+  },
+  "cargo:nix@0.28.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nix-rust/nix",
+    "author": "The nix-rust Project Developers"
+  },
+  "cargo:nix@0.31.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nix-rust/nix"
+  },
+  "cargo:nokhwa@0.10.11": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/l1npengtul/nokhwa",
+    "author": "l1npengtul <l1npengtul@protonmail.com>"
+  },
+  "cargo:nokhwa-bindings-linux@0.1.4": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/l1npengtul/nokhwa"
+  },
+  "cargo:nokhwa-bindings-macos@0.2.4": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/l1npengtul/nokhwa",
+    "author": "l1npengtul"
+  },
+  "cargo:nokhwa-bindings-windows@0.4.6": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/l1npengtul/nokhwa",
+    "author": "l1npengtul"
+  },
+  "cargo:nokhwa-core@0.1.9": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/l1npengtul/nokhwa",
+    "author": "l1npengtul <l1npengtul@protonmail.com>"
+  },
+  "cargo:nom@7.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/Geal/nom",
+    "author": "contact@geoffroycouprie.com"
+  },
+  "cargo:nom@8.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rust-bakery/nom",
+    "author": "contact@geoffroycouprie.com"
+  },
+  "cargo:nu-ansi-term@0.50.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nushell/nu-ansi-term",
+    "author": "ogham@bsago.me; Ryan Scheel (Havvy) <ryan.havvy@gmail.com>; Josh Triplett <josh@joshtriplett.org>; The Nushell Project Developers"
+  },
+  "cargo:num-bigint@0.4.8": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-num/num-bigint",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:num-bigint@0.5.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-num/num-bigint"
+  },
+  "cargo:num-bigint-dig@0.8.6": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/dignifiedquire/num-bigint",
+    "author": "dignifiedquire <dignifiedquire@gmail.com>; The Rust Project Developers"
+  },
+  "cargo:num-conv@0.2.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jhpratt/num-conv",
+    "author": "Jacob Pratt <jacob@jhpratt.dev>"
+  },
+  "cargo:num-integer@0.1.47": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-num/num-integer",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:num-iter@0.1.46": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-num/num-iter",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:num-traits@0.2.19": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-num/num-traits",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:num_enum@0.7.6": {
+    "licenses": "BSD-3-Clause OR MIT OR Apache-2.0",
+    "repository": "https://github.com/illicitonion/num_enum",
+    "author": "Daniel Wagner-Hall <dawagner@gmail.com>; Daniel Henry-Mantilla <daniel.henry.mantilla@gmail.com>; Vincent Esche <regexident@gmail.com>"
+  },
+  "cargo:num_enum_derive@0.7.6": {
+    "licenses": "BSD-3-Clause OR MIT OR Apache-2.0",
+    "repository": "https://github.com/illicitonion/num_enum",
+    "author": "Daniel Wagner-Hall <dawagner@gmail.com>; Daniel Henry-Mantilla <daniel.henry.mantilla@gmail.com>; Vincent Esche <regexident@gmail.com>"
+  },
+  "cargo:nusb@0.2.8": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/kevinmehall/nusb",
+    "author": "Kevin Mehall <km@kevinmehall.net>"
+  },
+  "cargo:objc@0.2.7": {
+    "licenses": "MIT",
+    "repository": "http://github.com/SSheldon/rust-objc",
+    "author": "Steven Sheldon"
+  },
+  "cargo:objc_exception@0.1.2": {
+    "licenses": "MIT",
+    "repository": "http://github.com/SSheldon/rust-objc-exception",
+    "author": "Steven Sheldon"
+  },
+  "cargo:oid-registry@0.8.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticata/oid-registry.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:once_cell@1.21.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/matklad/once_cell",
+    "author": "Aleksey Kladov <aleksey.kladov@gmail.com>"
+  },
+  "cargo:once_cell_polyfill@1.70.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/polyfill-rs/once_cell_polyfill"
+  },
+  "cargo:openssl@0.10.81": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/rust-openssl/rust-openssl",
+    "author": "Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:openssl-macros@0.1.1": {
+    "licenses": "MIT/Apache-2.0"
+  },
+  "cargo:openssl-probe@0.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/openssl-probe",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:openssl-src@300.6.1+3.6.3": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/alexcrichton/openssl-src-rs",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:openssl-sys@0.9.117": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rust-openssl/rust-openssl",
+    "author": "Alex Crichton <alex@alexcrichton.com>; Steven Fackler <sfackler@gmail.com>"
+  },
+  "cargo:option-ext@0.2.0": {
+    "licenses": "MPL-2.0",
+    "repository": "https://github.com/soc/option-ext.git",
+    "author": "Simon Ochsenreither <simon@ochsenreither.de>"
+  },
+  "cargo:p256@0.14.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/elliptic-curves",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:p384@0.14.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/elliptic-curves",
+    "author": "RustCrypto Developers; Frank Denis <github@pureftpd.org>"
+  },
+  "cargo:p521@0.14.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/elliptic-curves",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pageant@0.2.4": {
+    "licenses": "Apache-2.0"
+  },
+  "cargo:parking_lot@0.12.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:parking_lot@0.13.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:parking_lot_core@0.9.12": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:parking_lot_core@0.10.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:password-hash@0.6.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:paste@1.0.15": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/paste",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:pastey@0.2.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/as1100k/pastey",
+    "author": "Aditya Kumar <git@adityais.dev>; David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:pbkdf2@0.13.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/password-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:peeking_take_while@0.1.2": {
+    "licenses": "Apache-2.0/MIT",
+    "repository": "https://github.com/fitzgen/peeking_take_while",
+    "author": "Nick Fitzgerald <fitzgen@gmail.com>"
+  },
+  "cargo:pem@4.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jcreekmore/pem-rs.git",
+    "author": "Jonathan Creekmore <jonathan@thecreekmores.org>"
+  },
+  "cargo:pem-rfc7468@0.7.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/pem-rfc7468",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pem-rfc7468@1.0.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:percent-encoding@2.3.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-url/",
+    "author": "The rust-url developers"
+  },
+  "cargo:phc@0.6.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pin-project-lite@0.2.17": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/taiki-e/pin-project-lite"
+  },
+  "cargo:pkcs1@0.7.5": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/pkcs1",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pkcs1@0.8.0-rc.4": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pkcs5@0.8.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pkcs8@0.10.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/pkcs8",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pkcs8@0.11.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:pkg-config@0.3.34": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/pkg-config-rs",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:png@0.18.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image-png",
+    "author": "The image-rs Developers"
+  },
+  "cargo:poly1305@0.9.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/universal-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:polyval@0.7.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/universal-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:portable-pty@0.9.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wezterm/wezterm",
+    "author": "Wez Furlong"
+  },
+  "cargo:potential_utf@0.1.6": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:powerfmt@0.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jhpratt/powerfmt",
+    "author": "Jacob Pratt <jacob@jhpratt.dev>"
+  },
+  "cargo:ppv-lite86@0.2.21": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/cryptocorrosion/cryptocorrosion",
+    "author": "The CryptoCorrosion Contributors"
+  },
+  "cargo:prettyplease@0.2.37": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/prettyplease",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:primefield@0.14.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/elliptic-curves",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:primeorder@0.14.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/elliptic-curves",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:proc-macro-crate@3.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bkchr/proc-macro-crate",
+    "author": "Bastian Köcher <git@kchr.de>"
+  },
+  "cargo:proc-macro2@1.0.107": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "author": "David Tolnay <dtolnay@gmail.com>; Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:pxfm@0.1.30": {
+    "licenses": "BSD-3-Clause OR Apache-2.0",
+    "repository": "https://github.com/awxkee/pxfm",
+    "author": "Radzivon Bartoshyk"
+  },
+  "cargo:quick-protobuf@0.8.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tafia/quick-protobuf",
+    "author": "Johann Tuffe <tafia973@gmail.com>"
+  },
+  "cargo:quinn@0.11.12": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/quinn-rs/quinn"
+  },
+  "cargo:quinn-proto@0.11.19": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/quinn-rs/quinn"
+  },
+  "cargo:quinn-udp@0.5.16": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/quinn-rs/quinn"
+  },
+  "cargo:quote@1.0.47": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/quote",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:quoted_printable@0.5.2": {
+    "licenses": "0BSD",
+    "repository": "https://github.com/staktrace/quoted-printable",
+    "author": "Kartikaya Gupta <kats@seldon.staktrace.com>"
+  },
+  "cargo:r-efi@5.3.0": {
+    "licenses": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "repository": "https://github.com/r-efi/r-efi"
+  },
+  "cargo:r-efi@6.0.0": {
+    "licenses": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "repository": "https://github.com/r-efi/r-efi"
+  },
+  "cargo:rand@0.8.8": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers"
+  },
+  "cargo:rand@0.9.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers"
+  },
+  "cargo:rand@0.10.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers"
+  },
+  "cargo:rand_chacha@0.3.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers; The CryptoCorrosion Contributors"
+  },
+  "cargo:rand_chacha@0.9.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers; The CryptoCorrosion Contributors"
+  },
+  "cargo:rand_core@0.6.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers"
+  },
+  "cargo:rand_core@0.9.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "author": "The Rand Project Developers; The Rust Project Developers"
+  },
+  "cargo:rand_core@0.10.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand_core",
+    "author": "The Rand Project Developers"
+  },
+  "cargo:rand_pcg@0.10.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rngs",
+    "author": "The Rand Project Developers"
+  },
+  "cargo:rcgen@0.14.10": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/rcgen"
+  },
+  "cargo:redox_syscall@0.5.18": {
+    "licenses": "MIT",
+    "repository": "https://gitlab.redox-os.org/redox-os/syscall",
+    "author": "Jeremy Soller <jackpot51@gmail.com>"
+  },
+  "cargo:redox_syscall@0.9.5": {
+    "licenses": "MIT"
+  },
+  "cargo:redox_users@0.5.3": {
+    "licenses": "MIT"
+  },
+  "cargo:ref-cast@1.0.27": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/ref-cast",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:ref-cast-impl@1.0.27": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/ref-cast",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:regex@1.13.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/regex",
+    "author": "The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:regex-automata@0.4.18": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/regex",
+    "author": "The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:regex-syntax@0.8.11": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/regex",
+    "author": "The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:reqwest@0.13.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/seanmonstar/reqwest",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:rfc6979@0.6.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/signatures",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:rgb@0.8.53": {
+    "licenses": "MIT",
+    "repository": "https://github.com/kornelski/rust-rgb",
+    "author": "Kornel Lesiński <kornel@geekhood.net>; James Forster <james.forsterer@gmail.com>"
+  },
+  "cargo:ring@0.17.14": {
+    "licenses": "Apache-2.0 AND ISC",
+    "repository": "https://github.com/briansmith/ring"
+  },
+  "cargo:rmcp@3.7.0": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/modelcontextprotocol/rust-sdk/"
+  },
+  "cargo:rmcp-macros@3.7.0": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/modelcontextprotocol/rust-sdk/"
+  },
+  "cargo:rsa@0.9.10": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/RSA",
+    "author": "RustCrypto Developers; dignifiedquire <dignifiedquire@gmail.com>"
+  },
+  "cargo:rsa@0.10.0-rc.18": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/RSA",
+    "author": "RustCrypto Developers; dignifiedquire <dignifiedquire@gmail.com>"
+  },
+  "cargo:rsqlite-vfs@0.1.1": {
+    "licenses": "MIT"
+  },
+  "cargo:rusqlite@0.40.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rusqlite/rusqlite",
+    "author": "The rusqlite developers"
+  },
+  "cargo:russh@0.64.1": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/warp-tech/russh",
+    "author": "Pierre-Étienne Meunier <pe@pijul.org>"
+  },
+  "cargo:russh-cryptovec@0.62.0": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/warp-tech/russh",
+    "author": "Pierre-Étienne Meunier <pe@pijul.org>; Eugeny <e@ajenti.org"
+  },
+  "cargo:russh-util@0.52.0": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/warp-tech/russh"
+  },
+  "cargo:rust-embed@8.13.0": {
+    "licenses": "MIT",
+    "repository": "https://pyrossh.dev/repos/rust-embed",
+    "author": "pyrossh"
+  },
+  "cargo:rust-embed-impl@8.13.0": {
+    "licenses": "MIT",
+    "repository": "https://pyrossh.dev/repos/rust-embed",
+    "author": "pyrossh"
+  },
+  "cargo:rust-embed-utils@8.13.0": {
+    "licenses": "MIT",
+    "repository": "https://pyrossh.dev/repos/rust-embed",
+    "author": "pyrossh"
+  },
+  "cargo:rustc-hash@1.1.0": {
+    "licenses": "Apache-2.0/MIT",
+    "repository": "https://github.com/rust-lang-nursery/rustc-hash",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:rustc-hash@2.1.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/rust-lang/rustc-hash",
+    "author": "The Rust Project Developers"
+  },
+  "cargo:rustc_version@0.4.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/djc/rustc-version-rs"
+  },
+  "cargo:rusticata-macros@4.1.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/rusticata/rusticata-macros.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:rustix@0.38.44": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/bytecodealliance/rustix",
+    "author": "Dan Gohman <dev@sunfishcode.online>; Jakub Konka <kubkon@jakubkonka.com>"
+  },
+  "cargo:rustix@1.1.5": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/bytecodealliance/rustix",
+    "author": "Dan Gohman <dev@sunfishcode.online>; Jakub Konka <kubkon@jakubkonka.com>"
+  },
+  "cargo:rustls@0.23.46": {
+    "licenses": "Apache-2.0 OR ISC OR MIT",
+    "repository": "https://github.com/rustls/rustls"
+  },
+  "cargo:rustls-native-certs@0.8.5": {
+    "licenses": "Apache-2.0 OR ISC OR MIT",
+    "repository": "https://github.com/rustls/rustls-native-certs"
+  },
+  "cargo:rustls-pki-types@1.15.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/pki-types"
+  },
+  "cargo:rustls-platform-verifier@0.7.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/rustls-platform-verifier"
+  },
+  "cargo:rustls-platform-verifier-android@0.2.0": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:rustls-webpki@0.103.16": {
+    "licenses": "ISC",
+    "repository": "https://github.com/rustls/webpki"
+  },
+  "cargo:rustversion@1.0.23": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/rustversion",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:ryu@1.0.23": {
+    "licenses": "Apache-2.0 OR BSL-1.0",
+    "repository": "https://github.com/dtolnay/ryu",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:salsa20@0.11.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/stream-ciphers",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:same-file@1.0.6": {
+    "licenses": "Unlicense/MIT",
+    "repository": "https://github.com/BurntSushi/same-file",
+    "author": "Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:schannel@0.1.30": {
+    "licenses": "MIT"
+  },
+  "cargo:schemars@1.2.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/GREsau/schemars",
+    "author": "Graham Esau <gesau@hotmail.co.uk>"
+  },
+  "cargo:schemars_derive@1.2.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/GREsau/schemars",
+    "author": "Graham Esau <gesau@hotmail.co.uk>"
+  },
+  "cargo:scopeguard@1.2.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bluss/scopeguard",
+    "author": "bluss"
+  },
+  "cargo:scrypt@0.12.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/password-hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sec1@0.8.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:security-framework@3.7.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/kornelski/rust-security-framework",
+    "author": "Steven Fackler <sfackler@gmail.com>; Kornel <kornel@geekhood.net>"
+  },
+  "cargo:security-framework-sys@2.17.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/kornelski/rust-security-framework",
+    "author": "Steven Fackler <sfackler@gmail.com>; Kornel <kornel@geekhood.net>"
+  },
+  "cargo:semver@1.0.28": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/semver",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde@1.0.229": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "author": "Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde_core@1.0.229": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "author": "Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde_derive@1.0.229": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "author": "Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde_derive_internals@0.30.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "author": "Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde_json@1.0.154": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/json"
+  },
+  "cargo:serde_path_to_error@0.1.20": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/path-to-error",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde_repr@0.1.21": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/serde-repr",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:serde_urlencoded@0.7.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/nox/serde_urlencoded",
+    "author": "Anthony Ramine <n.oxyde@gmail.com>"
+  },
+  "cargo:serdect@0.4.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:serial2@0.2.38": {
+    "licenses": "BSD-2-Clause OR Apache-2.0",
+    "repository": "https://github.com/de-vri-es/serial2-rs"
+  },
+  "cargo:serialport@4.10.1": {
+    "licenses": "MPL-2.0",
+    "repository": "https://github.com/serialport/serialport-rs",
+    "author": "Bryant Mairs <bryant@mai.rs>; Jesse Braham <jesse@beta7.io>"
+  },
+  "cargo:sha1@0.10.7": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sha1@0.11.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sha2@0.10.9": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sha2@0.11.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sha3@0.12.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:shake@0.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/XOFs",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sharded-slab@0.1.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hawkw/sharded-slab",
+    "author": "Eliza Weisman <eliza@buoyant.io>"
+  },
+  "cargo:shared_library@0.1.9": {
+    "licenses": "Apache-2.0/MIT",
+    "repository": "https://github.com/tomaka/shared_library/",
+    "author": "Pierre Krieger <pierre.krieger1708@gmail.com>"
+  },
+  "cargo:shell-words@1.1.1": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/tmiasko/shell-words",
+    "author": "Tomasz Miąsko <tomasz.miasko@gmail.com>"
+  },
+  "cargo:shellexpand@3.1.2": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://gitlab.com/ijackson/rust-shellexpand",
+    "author": "Vladimir Matveev <vmatveev@citrine.cc>; Ian Jackson <iwj@torproject.org>"
+  },
+  "cargo:shlex@1.3.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/comex/rust-shlex",
+    "author": "comex <comexk@gmail.com>; Fenhl <fenhl@fenhl.net>; Adrian Taylor <adetaylor@chromium.org>; Alex Touchet <alextouchet@outlook.com>; Daniel Parks <dp+git@oxidized.org>; Garrett Berg <googberg@gmail.com>"
+  },
+  "cargo:shlex@2.0.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/comex/rust-shlex",
+    "author": "comex <comexk@gmail.com>; Fenhl <fenhl@fenhl.net>; Adrian Taylor <adetaylor@chromium.org>; Alex Touchet <alextouchet@outlook.com>; Daniel Parks <dp+git@oxidized.org>; Garrett Berg <googberg@gmail.com>"
+  },
+  "cargo:signal-hook-registry@1.4.8": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/vorner/signal-hook",
+    "author": "Michal 'vorner' Vaner <vorner@vorner.cz>; Masaki Hara <ackie.h.gmai@gmail.com>"
+  },
+  "cargo:signature@2.2.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/traits/tree/master/signature",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:signature@3.0.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:simd-adler32@0.3.10": {
+    "licenses": "MIT",
+    "repository": "https://github.com/mcountryman/simd-adler32",
+    "author": "Marvin Countryman <me@maar.vin>"
+  },
+  "cargo:simd_cesu8@1.2.0": {
+    "licenses": "Apache-2.0 OR MIT"
+  },
+  "cargo:simdutf8@0.1.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticstuff/simdutf8",
+    "author": "Hans Kratz <hans@appfour.com>"
+  },
+  "cargo:slab@0.4.12": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/slab",
+    "author": "Carl Lerche <me@carllerche.com>"
+  },
+  "cargo:smallvec@1.16.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "author": "The Servo Project Developers"
+  },
+  "cargo:socket2@0.6.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/socket2",
+    "author": "Alex Crichton <alex@alexcrichton.com>; Thomas de Zeeuw <thomasdezeeuw@gmail.com>"
+  },
+  "cargo:spin@0.9.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/mvdnes/spin-rs.git",
+    "author": "Mathijs van de Nes <git@mathijs.vd-nes.nl>; John Ericson <git@JohnEricson.me>; Joshua Barretto <joshua.s.barretto@gmail.com>"
+  },
+  "cargo:spki@0.7.3": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/spki",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:spki@0.8.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sponge-cursor@0.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:sqlite-wasm-rs@0.5.5": {
+    "licenses": "MIT"
+  },
+  "cargo:sse-stream@0.2.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/4t145/sse-stream/",
+    "author": "4t145 <u4t145@163.com>"
+  },
+  "cargo:ssh-cipher@0.3.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/SSH",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:ssh-encoding@0.3.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/SSH",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:ssh-key@0.7.0-rc.11": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/SSH",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:stable_deref_trait@1.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storyyeller/stable_deref_trait",
+    "author": "Robert Grosse <n210241048576@gmail.com>"
+  },
+  "cargo:strsim@0.11.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rapidfuzz/strsim-rs",
+    "author": "Danny Guo <danny@dannyguo.com>; maxbachmann <oss@maxbachmann.de>"
+  },
+  "cargo:subtle@2.6.1": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/dalek-cryptography/subtle",
+    "author": "Isis Lovecruft <isis@patternsinthevoid.net>; Henry de Valence <hdevalence@hdevalence.ca>"
+  },
+  "cargo:syn@2.0.119": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/syn",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:syn@3.0.9": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/syn",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:sync_wrapper@1.0.2": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/Actyx/sync_wrapper",
+    "author": "Actyx AG <developer@actyx.io>"
+  },
+  "cargo:synstructure@0.13.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/mystor/synstructure",
+    "author": "Nika Layzell <nika@thelayzells.com>"
+  },
+  "cargo:synstructure@0.14.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/mystor/synstructure",
+    "author": "Nika Layzell <nika@thelayzells.com>"
+  },
+  "cargo:system-configuration@0.7.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/mullvad/system-configuration-rs",
+    "author": "Mullvad VPN"
+  },
+  "cargo:system-configuration-sys@0.6.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/mullvad/system-configuration-rs",
+    "author": "Mullvad VPN"
+  },
+  "cargo:tempfile@3.27.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Stebalien/tempfile",
+    "author": "Steven Allen <steven@stebalien.com>; The Rust Project Developers; Ashley Mannix <ashleymannix@live.com.au>; Jason White <me@jasonwhite.io>"
+  },
+  "cargo:thiserror@1.0.69": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:thiserror@2.0.21": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:thiserror-impl@1.0.69": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:thiserror-impl@2.0.21": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:thread_local@1.1.10": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/thread_local-rs",
+    "author": "Amanieu d'Antras <amanieu@gmail.com>"
+  },
+  "cargo:thunder-workbench@0.3.12": {
+    "licenses": "Unknown"
+  },
+  "cargo:time@0.3.55": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/time-rs/time",
+    "author": "Jacob Pratt <open-source@jhpratt.dev>; Time contributors"
+  },
+  "cargo:time-core@0.1.9": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/time-rs/time",
+    "author": "Jacob Pratt <open-source@jhpratt.dev>; Time contributors"
+  },
+  "cargo:time-macros@0.2.32": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/time-rs/time",
+    "author": "Jacob Pratt <open-source@jhpratt.dev>; Time contributors"
+  },
+  "cargo:tinystr@0.8.5": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:tinyvec@1.13.3": {
+    "licenses": "Zlib OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/Lokathor/tinyvec",
+    "author": "Lokathor <zefria@gmail.com>"
+  },
+  "cargo:tokio@1.54.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tokio",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tokio-macros@2.7.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tokio",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tokio-native-tls@0.3.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tls",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tokio-rustls@0.26.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/tokio-rustls"
+  },
+  "cargo:tokio-serial@5.5.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/berkowski/tokio-serial",
+    "author": "Zac Berkowitz <zac.berkowitz@gmail.com>"
+  },
+  "cargo:tokio-stream@0.1.19": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tokio",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tokio-tungstenite@0.28.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/snapview/tokio-tungstenite",
+    "author": "Daniel Abramov <dabramov@snapview.de>; Alexey Galakhov <agalakhov@snapview.de>"
+  },
+  "cargo:tokio-tungstenite@0.29.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/snapview/tokio-tungstenite",
+    "author": "Daniel Abramov <dabramov@snapview.de>; Alexey Galakhov <agalakhov@snapview.de>"
+  },
+  "cargo:tokio-tungstenite@0.30.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/snapview/tokio-tungstenite",
+    "author": "Daniel Abramov <dabramov@snapview.de>; Alexey Galakhov <agalakhov@snapview.de>"
+  },
+  "cargo:tokio-util@0.7.20": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tokio",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:toml_datetime@1.1.2+spec-1.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml"
+  },
+  "cargo:toml_edit@0.25.17+spec-1.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml"
+  },
+  "cargo:toml_parser@1.1.5+spec-1.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml"
+  },
+  "cargo:tower@0.5.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tower-rs/tower",
+    "author": "Tower Maintainers <team@tower-rs.com>"
+  },
+  "cargo:tower-http@0.6.11": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tower-rs/tower-http",
+    "author": "Tower Maintainers <team@tower-rs.com>"
+  },
+  "cargo:tower-http@0.7.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tower-rs/tower-http",
+    "author": "Tower Maintainers <team@tower-rs.com>"
+  },
+  "cargo:tower-layer@0.3.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tower-rs/tower",
+    "author": "Tower Maintainers <team@tower-rs.com>"
+  },
+  "cargo:tower-service@0.3.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tower-rs/tower",
+    "author": "Tower Maintainers <team@tower-rs.com>"
+  },
+  "cargo:tracing@0.1.44": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "author": "Eliza Weisman <eliza@buoyant.io>; Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tracing-attributes@0.1.31": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "author": "Tokio Contributors <team@tokio.rs>; Eliza Weisman <eliza@buoyant.io>; David Barsky <dbarsky@amazon.com>"
+  },
+  "cargo:tracing-core@0.1.36": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tracing-log@0.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "author": "Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:tracing-subscriber@0.3.23": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "author": "Eliza Weisman <eliza@buoyant.io>; David Barsky <me@davidbarsky.com>; Tokio Contributors <team@tokio.rs>"
+  },
+  "cargo:try-lock@0.2.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/seanmonstar/try-lock",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:tungstenite@0.28.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/snapview/tungstenite-rs",
+    "author": "Alexey Galakhov; Daniel Abramov"
+  },
+  "cargo:tungstenite@0.29.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/snapview/tungstenite-rs",
+    "author": "Alexey Galakhov; Daniel Abramov"
+  },
+  "cargo:tungstenite@0.30.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/snapview/tungstenite-rs",
+    "author": "Alexey Galakhov; Daniel Abramov"
+  },
+  "cargo:typed-path@0.12.4": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/chipsenkbeil/typed-path",
+    "author": "Chip Senkbeil <chip@senkbeil.org>"
+  },
+  "cargo:typenum@1.20.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/paholg/typenum"
+  },
+  "cargo:unescaper@0.1.10": {
+    "licenses": "MIT OR GPL-3.0-only",
+    "repository": "https://github.com/hack-ink/unescaper",
+    "author": "Hack Ink <hi@hack.ink>; Xavier Lau <x@acg.box>"
+  },
+  "cargo:unicase@2.10.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/seanmonstar/unicase",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:unicode-ident@1.0.27": {
+    "licenses": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:universal-hash@0.6.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:untrusted@0.7.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/briansmith/untrusted",
+    "author": "Brian Smith <brian@briansmith.org>"
+  },
+  "cargo:untrusted@0.9.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/briansmith/untrusted",
+    "author": "Brian Smith <brian@briansmith.org>"
+  },
+  "cargo:url@2.5.8": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-url",
+    "author": "The rust-url developers"
+  },
+  "cargo:urlencoding@2.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/kornelski/rust_urlencoding",
+    "author": "Kornel <kornel@geekhood.net>; Bertram Truong <b@bertramtruong.com>"
+  },
+  "cargo:utf-8@0.7.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/SimonSapin/rust-utf8",
+    "author": "Simon Sapin <simon.sapin@exyr.org>"
+  },
+  "cargo:utf8_iter@1.0.4": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/utf8_iter",
+    "author": "Henri Sivonen <hsivonen@hsivonen.fi>"
+  },
+  "cargo:utf8parse@0.2.2": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/alacritty/vte",
+    "author": "Joe Wilm <joe@jwilm.com>; Christian Duerr <contact@christianduerr.com>"
+  },
+  "cargo:uuid@1.29.0": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/uuid-rs/uuid",
+    "author": "Ashley Mannix<ashleymannix@live.com.au>; Dylan DPC<dylan.dpc@gmail.com>; Hunar Roop Kahlon<hunar.roop@gmail.com>"
+  },
+  "cargo:v4l@0.14.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/raymanfx/libv4l-rs",
+    "author": "Christopher N. Hesse <raymanfx@gmail.com>"
+  },
+  "cargo:v4l2-sys-mit@0.3.0": {
+    "licenses": "MIT",
+    "author": "Christopher N. Hesse <raymanfx@gmail.com>"
+  },
+  "cargo:valuable@0.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tokio-rs/valuable"
+  },
+  "cargo:vcpkg@0.2.15": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/mcgoo/vcpkg-rs",
+    "author": "Jim McGrath <jimmc2@gmail.com>"
+  },
+  "cargo:version_check@0.9.5": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/SergioBenitez/version_check",
+    "author": "Sergio Benitez <sb@sergio.bz>"
+  },
+  "cargo:walkdir@2.5.0": {
+    "licenses": "Unlicense/MIT",
+    "repository": "https://github.com/BurntSushi/walkdir",
+    "author": "Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:want@0.3.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/seanmonstar/want",
+    "author": "Sean McArthur <sean@seanmonstar.com>"
+  },
+  "cargo:wasi@0.11.1+wasi-snapshot-preview1": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/bytecodealliance/wasi",
+    "author": "The Cranelift Project Developers"
+  },
+  "cargo:wasip2@1.0.4+wasi-0.2.12": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+  },
+  "cargo:wasm-bindgen@0.2.129": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:wasm-bindgen-futures@0.4.79": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:wasm-bindgen-macro@0.2.129": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:wasm-bindgen-macro-support@0.2.129": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:wasm-bindgen-shared@0.2.129": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:wasm-streams@0.5.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/MattiasBuelens/wasm-streams/",
+    "author": "Mattias Buelens <mattias@buelens.com>"
+  },
+  "cargo:web-sys@0.3.106": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:web-time@1.1.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/daxpedda/web-time"
+  },
+  "cargo:webpki-root-certs@1.0.11": {
+    "licenses": "CDLA-Permissive-2.0"
+  },
+  "cargo:webpki-roots@0.26.11": {
+    "licenses": "CDLA-Permissive-2.0",
+    "repository": "https://github.com/rustls/webpki-roots"
+  },
+  "cargo:webpki-roots@1.0.11": {
+    "licenses": "CDLA-Permissive-2.0",
+    "repository": "https://github.com/rustls/webpki-roots"
+  },
+  "cargo:which@4.4.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/harryfei/which-rs.git",
+    "author": "Harry Fei <tiziyuanfang@gmail.com>"
+  },
+  "cargo:winapi@0.3.9": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/retep998/winapi-rs",
+    "author": "Peter Atashian <retep998@gmail.com>"
+  },
+  "cargo:winapi-i686-pc-windows-gnu@0.4.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/retep998/winapi-rs",
+    "author": "Peter Atashian <retep998@gmail.com>"
+  },
+  "cargo:winapi-util@0.1.11": {
+    "licenses": "Unlicense OR MIT",
+    "repository": "https://github.com/BurntSushi/winapi-util",
+    "author": "Andrew Gallant <jamslam@gmail.com>"
+  },
+  "cargo:winapi-x86_64-pc-windows-gnu@0.4.0": {
+    "licenses": "MIT/Apache-2.0",
+    "repository": "https://github.com/retep998/winapi-rs",
+    "author": "Peter Atashian <retep998@gmail.com>"
+  },
+  "cargo:windows@0.62.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-collections@0.3.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-core@0.62.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-future@0.3.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-implement@0.60.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-interface@0.59.3": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-link@0.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-numerics@0.3.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-registry@0.6.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-result@0.4.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-strings@0.5.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-sys@0.48.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows-sys@0.52.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows-sys@0.59.0": {
+    "licenses": "MIT OR Apache-2.0"
+  },
+  "cargo:windows-sys@0.61.2": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows-targets@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows-targets@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows-threading@0.2.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs"
+  },
+  "cargo:windows_aarch64_gnullvm@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_aarch64_gnullvm@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_aarch64_msvc@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_aarch64_msvc@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_i686_gnu@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_i686_gnu@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_i686_gnullvm@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_i686_msvc@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_i686_msvc@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_x86_64_gnu@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_x86_64_gnu@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_x86_64_gnullvm@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_x86_64_gnullvm@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_x86_64_msvc@0.48.5": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:windows_x86_64_msvc@0.52.6": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "author": "Microsoft"
+  },
+  "cargo:winnow@1.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/winnow-rs/winnow"
+  },
+  "cargo:winreg@0.10.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/gentoo90/winreg-rs",
+    "author": "Igor Shaula <gentoo90@gmail.com>"
+  },
+  "cargo:wit-bindgen@0.57.1": {
+    "licenses": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/bytecodealliance/wit-bindgen",
+    "author": "Alex Crichton <alex@alexcrichton.com>"
+  },
+  "cargo:wnaf@0.14.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/elliptic-curves",
+    "author": "RustCrypto Developers"
+  },
+  "cargo:writeable@0.6.4": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:x509-parser@0.18.1": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticata/x509-parser.git",
+    "author": "Pierre Chifflier <chifflier@wzdftpd.net>"
+  },
+  "cargo:yasna@0.6.0": {
+    "licenses": "MIT OR Apache-2.0",
+    "repository": "https://github.com/qnighy/yasna.rs",
+    "author": "Masaki Hara <ackie.h.gmai@gmail.com>"
+  },
+  "cargo:yoke@0.8.4": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "Manish Goregaokar <manishsmail@gmail.com>"
+  },
+  "cargo:yoke-derive@0.8.4": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "Manish Goregaokar <manishsmail@gmail.com>"
+  },
+  "cargo:zerocopy@0.8.63": {
+    "licenses": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/google/zerocopy"
+  },
+  "cargo:zerocopy-derive@0.8.63": {
+    "licenses": "BSD-2-Clause OR Apache-2.0 OR MIT"
+  },
+  "cargo:zerofrom@0.1.8": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:zerofrom-derive@0.1.8": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "Manish Goregaokar <manishsmail@gmail.com>"
+  },
+  "cargo:zeroize@1.9.1": {
+    "licenses": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/utils",
+    "author": "The RustCrypto Project Developers"
+  },
+  "cargo:zerotrie@0.2.5": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:zerovec@0.11.9": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "The ICU4X Project Developers"
+  },
+  "cargo:zerovec-derive@0.11.7": {
+    "licenses": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "author": "Manish Goregaokar <manishsmail@gmail.com>"
+  },
+  "cargo:zip@9.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/zip-rs/zip2",
+    "author": "Mathijs van de Nes <git@mathijs.vd-nes.nl>; Marli Frost <marli@frost.red>; Ryan Levick <ryan.levick@gmail.com>; Chris Hennick <hennickc@amazon.com>"
+  },
+  "cargo:zlib-rs@0.6.8": {
+    "licenses": "Zlib",
+    "repository": "https://github.com/trifectatechfoundation/zlib-rs"
+  },
+  "cargo:zmij@1.0.23": {
+    "licenses": "MIT",
+    "repository": "https://github.com/dtolnay/zmij",
+    "author": "David Tolnay <dtolnay@gmail.com>"
+  },
+  "cargo:zopfli@0.8.4": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/zopfli-rs/zopfli"
+  },
+  "cargo:zstd@0.14.3": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/gyscos/zstd-rs",
+    "author": "Alexandre Bury <alexandre.bury@gmail.com>"
+  },
+  "cargo:zstd-safe@8.2.0": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/gyscos/zstd-rs",
+    "author": "Alexandre Bury <alexandre.bury@gmail.com>"
+  },
+  "cargo:zstd-sys@2.1.2+zstd.1.5.7": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/gyscos/zstd-rs",
+    "author": "Alexandre Bury <alexandre.bury@gmail.com>"
+  },
+  "cargo:zune-core@0.5.3": {
+    "licenses": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/etemesi254/zune-image"
+  },
+  "cargo:zune-jpeg@0.5.15": {
+    "licenses": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+    "author": "caleb <etemesicaleb@gmail.com>"
+  },
+  "npm:@babel/runtime@7.29.10": {
+    "licenses": "MIT",
+    "repository": "https://github.com/babel/babel",
+    "publisher": "The Babel Team"
+  },
+  "npm:@monaco-editor/loader@1.7.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/suren-atoyan/monaco-loader",
+    "publisher": "Suren Atoyan"
+  },
+  "npm:@monaco-editor/react@4.7.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/suren-atoyan/monaco-react",
+    "publisher": "Suren Atoyan"
+  },
+  "npm:@reduxjs/toolkit@2.13.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/reduxjs/redux-toolkit",
+    "publisher": "Mark Erikson"
+  },
+  "npm:@standard-schema/spec@1.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/standard-schema/standard-schema",
+    "publisher": "Colin McDonnell"
+  },
+  "npm:@standard-schema/utils@0.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/standard-schema/standard-schema",
+    "publisher": "Fabian Hiller"
+  },
+  "npm:@types/d3-array@3.2.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-color@3.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-drag@3.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-ease@3.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-interpolate@3.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-path@3.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-scale@4.0.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-selection@3.0.12": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-shape@3.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-time@3.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-timer@3.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-transition@3.0.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/d3-zoom@3.0.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/debug@4.1.13": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/estree-jsx@1.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/estree@1.0.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/hast@3.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/mdast@4.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/ms@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/react-dom@19.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/react@19.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/trusted-types@2.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/unist@2.0.11": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/unist@3.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@types/use-sync-external-store@0.0.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "npm:@ungap/structured-clone@1.4.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/ungap/structured-clone",
+    "publisher": "Andrea Giammarchi"
+  },
+  "npm:@xterm/addon-fit@0.11.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit",
+    "publisher": "The xterm.js authors"
+  },
+  "npm:@xterm/addon-search@0.16.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/xtermjs/xterm.js/tree/master/addons/addon-search",
+    "publisher": "The xterm.js authors"
+  },
+  "npm:@xterm/addon-web-links@0.12.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/xtermjs/xterm.js/tree/master/addons/addon-web-links",
+    "publisher": "The xterm.js authors"
+  },
+  "npm:@xterm/xterm@6.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/xtermjs/xterm.js"
+  },
+  "npm:@xyflow/react@12.12.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/xyflow/xyflow"
+  },
+  "npm:@xyflow/system@0.0.83": {
+    "licenses": "MIT",
+    "repository": "https://github.com/xyflow/xyflow"
+  },
+  "npm:allotment@1.20.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/johnwalley/allotment",
+    "publisher": "johnwalley"
+  },
+  "npm:bail@2.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/bail",
+    "publisher": "Titus Wormer"
+  },
+  "npm:ccount@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/ccount",
+    "publisher": "Titus Wormer"
+  },
+  "npm:character-entities-html4@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/character-entities-html4",
+    "publisher": "Titus Wormer"
+  },
+  "npm:character-entities-legacy@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/character-entities-legacy",
+    "publisher": "Titus Wormer"
+  },
+  "npm:character-entities@2.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/character-entities",
+    "publisher": "Titus Wormer"
+  },
+  "npm:character-reference-invalid@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/character-reference-invalid",
+    "publisher": "Titus Wormer"
+  },
+  "npm:classcat@5.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jorgebucaran/classcat",
+    "publisher": "Jorge Bucaran"
+  },
+  "npm:classnames@2.5.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/JedWatson/classnames",
+    "publisher": "Jed Watson"
+  },
+  "npm:clsx@2.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lukeed/clsx",
+    "publisher": "Luke Edwards"
+  },
+  "npm:comma-separated-tokens@2.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/comma-separated-tokens",
+    "publisher": "Titus Wormer"
+  },
+  "npm:cookie@1.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jshttp/cookie",
+    "publisher": "Roman Shtylman"
+  },
+  "npm:csstype@3.2.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/frenic/csstype",
+    "publisher": "Fredrik Nicol"
+  },
+  "npm:d3-array@3.2.4": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-array",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-color@3.1.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-color",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-dispatch@3.0.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-dispatch",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-drag@3.0.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-drag",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-ease@3.0.1": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/d3/d3-ease",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-format@3.1.2": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-format",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-interpolate@3.0.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-interpolate",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-path@3.1.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-path",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-scale@4.0.2": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-scale",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-selection@3.0.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-selection",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-shape@3.2.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-shape",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-time-format@4.1.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-time-format",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-time@3.1.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-time",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-timer@3.0.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-timer",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-transition@3.0.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-transition",
+    "publisher": "Mike Bostock"
+  },
+  "npm:d3-zoom@3.0.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/d3/d3-zoom",
+    "publisher": "Mike Bostock"
+  },
+  "npm:debug@4.4.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/debug-js/debug",
+    "publisher": "Josh Junon"
+  },
+  "npm:decimal.js-light@2.5.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/MikeMcl/decimal.js-light",
+    "publisher": "Michael Mclaughlin"
+  },
+  "npm:decode-named-character-reference@1.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/decode-named-character-reference",
+    "publisher": "Titus Wormer"
+  },
+  "npm:dequal@2.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lukeed/dequal",
+    "publisher": "Luke Edwards"
+  },
+  "npm:devlop@1.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/devlop",
+    "publisher": "Titus Wormer"
+  },
+  "npm:dompurify@3.4.15": {
+    "licenses": "(MPL-2.0 OR Apache-2.0)",
+    "repository": "https://github.com/cure53/DOMPurify",
+    "publisher": "Dr.-Ing. Mario Heiderich, Cure53"
+  },
+  "npm:es-toolkit@1.53.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/toss/es-toolkit",
+    "noticeFile": "node_modules/es-toolkit/NOTICE"
+  },
+  "npm:escape-string-regexp@5.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/sindresorhus/escape-string-regexp",
+    "publisher": "Sindre Sorhus"
+  },
+  "npm:estree-util-is-identifier-name@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/estree-util-is-identifier-name",
+    "publisher": "Titus Wormer"
+  },
+  "npm:eventemitter3@5.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/primus/eventemitter3",
+    "publisher": "Arnout Kazemier"
+  },
+  "npm:extend@3.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/justmoon/node-extend",
+    "publisher": "Stefan Thomas"
+  },
+  "npm:fast-deep-equal@3.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/epoberezkin/fast-deep-equal",
+    "publisher": "Evgeny Poberezkin"
+  },
+  "npm:framer-motion@14.6.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/motiondivision/motion",
+    "publisher": "Matt Perry"
+  },
+  "npm:hast-util-to-jsx-runtime@2.3.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/hast-util-to-jsx-runtime",
+    "publisher": "Titus Wormer"
+  },
+  "npm:hast-util-whitespace@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/hast-util-whitespace",
+    "publisher": "Titus Wormer"
+  },
+  "npm:html-parse-stringify@4.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/i18next/html-parse-stringify",
+    "publisher": "Henrik Joreteg"
+  },
+  "npm:html-url-attributes@3.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/rehypejs/rehype-minify/tree/main/packages/html-url-attributes",
+    "publisher": "Titus Wormer"
+  },
+  "npm:i18next@26.5.11": {
+    "licenses": "MIT",
+    "repository": "https://github.com/i18next/i18next",
+    "publisher": "Jan Mühlemann"
+  },
+  "npm:immer@11.2.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/immerjs/immer",
+    "publisher": "Michel Weststrate"
+  },
+  "npm:inline-style-parser@0.2.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkablemark/inline-style-parser"
+  },
+  "npm:internmap@2.0.3": {
+    "licenses": "ISC",
+    "repository": "https://github.com/mbostock/internmap",
+    "publisher": "Mike Bostock"
+  },
+  "npm:is-alphabetical@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/is-alphabetical",
+    "publisher": "Titus Wormer"
+  },
+  "npm:is-alphanumerical@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/is-alphanumerical",
+    "publisher": "Titus Wormer"
+  },
+  "npm:is-decimal@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/is-decimal",
+    "publisher": "Titus Wormer"
+  },
+  "npm:is-hexadecimal@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/is-hexadecimal",
+    "publisher": "Titus Wormer"
+  },
+  "npm:is-plain-obj@4.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/sindresorhus/is-plain-obj",
+    "publisher": "Sindre Sorhus"
+  },
+  "npm:lodash.clamp@4.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lodash/lodash",
+    "publisher": "John-David Dalton"
+  },
+  "npm:lodash.debounce@4.0.8": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lodash/lodash",
+    "publisher": "John-David Dalton"
+  },
+  "npm:longest-streak@3.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/longest-streak",
+    "publisher": "Titus Wormer"
+  },
+  "npm:lucide-react@1.61.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/lucide-icons/lucide",
+    "publisher": "Eric Fennis"
+  },
+  "npm:markdown-table@3.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/markdown-table",
+    "publisher": "Titus Wormer"
+  },
+  "npm:marked@14.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/markedjs/marked",
+    "publisher": "Christopher Jeffrey"
+  },
+  "npm:mdast-util-find-and-replace@3.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-find-and-replace",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-from-markdown@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-from-markdown",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-gfm-autolink-literal@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-gfm-autolink-literal",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-gfm-footnote@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-gfm-footnote",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-gfm-strikethrough@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-gfm-strikethrough",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-gfm-table@2.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-gfm-table",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-gfm-task-list-item@2.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-gfm-task-list-item",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-gfm@3.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-gfm",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-mdx-expression@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-mdx-expression",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-mdx-jsx@3.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-mdx-jsx",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-mdxjs-esm@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-mdxjs-esm",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-phrasing@4.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-phrasing",
+    "publisher": "Victor Felder"
+  },
+  "npm:mdast-util-to-hast@13.2.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-to-hast",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-to-markdown@2.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-to-markdown",
+    "publisher": "Titus Wormer"
+  },
+  "npm:mdast-util-to-string@4.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/mdast-util-to-string",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-core-commonmark@2.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm-autolink-literal@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm-autolink-literal",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm-footnote@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm-footnote",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm-strikethrough@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm-strikethrough",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm-table@2.1.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm-table",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm-tagfilter@2.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm-tagfilter",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm-task-list-item@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm-task-list-item",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-extension-gfm@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark-extension-gfm",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-factory-destination@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-destination",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-factory-label@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-label",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-factory-space@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-space",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-factory-title@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-title",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-factory-whitespace@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-factory-whitespace",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-character@2.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-character",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-chunked@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-chunked",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-classify-character@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-classify-character",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-combine-extensions@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-combine-extensions",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-decode-numeric-character-reference@2.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-numeric-character-reference",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-decode-string@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-string",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-edit-map@1.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-edit-map",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-encode@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-encode",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-html-tag-name@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-html-tag-name",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-normalize-identifier@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-normalize-identifier",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-resolve-all@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-resolve-all",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-sanitize-uri@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-sanitize-uri",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-subtokenize@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-subtokenize",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-symbol@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-symbol",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark-util-types@2.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-types",
+    "publisher": "Titus Wormer"
+  },
+  "npm:micromark@4.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/micromark/micromark/tree/main/packages/micromark",
+    "publisher": "Titus Wormer"
+  },
+  "npm:monaco-editor@0.57.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/microsoft/monaco-editor",
+    "publisher": "Microsoft Corporation"
+  },
+  "npm:motion-dom@14.6.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/motiondivision/motion",
+    "publisher": "Matt Perry"
+  },
+  "npm:motion-utils@14.6.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/motiondivision/motion",
+    "publisher": "Matt Perry"
+  },
+  "npm:ms@2.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vercel/ms"
+  },
+  "npm:parse-entities@4.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/parse-entities",
+    "publisher": "Titus Wormer"
+  },
+  "npm:property-information@7.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/property-information",
+    "publisher": "Titus Wormer"
+  },
+  "npm:qrcode.react@4.2.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/zpao/qrcode.react",
+    "publisher": "Paul O’Shannessy"
+  },
+  "npm:react-dom@19.3.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react"
+  },
+  "npm:react-i18next@17.1.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/i18next/react-i18next",
+    "publisher": "Jan Mühlemann"
+  },
+  "npm:react-is@19.3.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react"
+  },
+  "npm:react-markdown@10.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkjs/react-markdown",
+    "publisher": "Espen Hovlandsdal"
+  },
+  "npm:react-redux@9.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/reduxjs/react-redux",
+    "publisher": "Dan Abramov"
+  },
+  "npm:react-router-dom@7.18.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remix-run/react-router",
+    "publisher": "Remix Software"
+  },
+  "npm:react-router@7.18.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remix-run/react-router",
+    "publisher": "Remix Software"
+  },
+  "npm:react@19.3.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react"
+  },
+  "npm:recharts@3.10.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/recharts/recharts",
+    "publisher": "recharts group"
+  },
+  "npm:redux-thunk@3.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/reduxjs/redux-thunk",
+    "publisher": "Dan Abramov"
+  },
+  "npm:redux@5.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/reduxjs/redux"
+  },
+  "npm:remark-gfm@4.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkjs/remark-gfm",
+    "publisher": "Titus Wormer"
+  },
+  "npm:remark-parse@11.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkjs/remark/tree/main/packages/remark-parse",
+    "publisher": "Titus Wormer"
+  },
+  "npm:remark-rehype@11.1.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkjs/remark-rehype",
+    "publisher": "Titus Wormer"
+  },
+  "npm:remark-stringify@11.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkjs/remark/tree/main/packages/remark-stringify",
+    "publisher": "Titus Wormer"
+  },
+  "npm:reselect@5.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/reduxjs/reselect"
+  },
+  "npm:scheduler@0.28.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react"
+  },
+  "npm:set-cookie-parser@2.7.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nfriedly/set-cookie-parser",
+    "publisher": "Nathan Friedly"
+  },
+  "npm:sonner@2.0.8": {
+    "licenses": "MIT",
+    "repository": "https://github.com/emilkowalski/sonner",
+    "publisher": "Emil Kowalski"
+  },
+  "npm:space-separated-tokens@2.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/space-separated-tokens",
+    "publisher": "Titus Wormer"
+  },
+  "npm:state-local@1.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/suren-atoyan/state-local",
+    "publisher": "Suren Atoyan"
+  },
+  "npm:stringify-entities@4.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/stringify-entities",
+    "publisher": "Titus Wormer"
+  },
+  "npm:style-to-js@1.1.21": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkablemark/style-to-js",
+    "publisher": "Mark"
+  },
+  "npm:style-to-object@1.0.14": {
+    "licenses": "MIT",
+    "repository": "https://github.com/remarkablemark/style-to-object",
+    "publisher": "Mark"
+  },
+  "npm:thunder-workbench-ui@0.3.12": {
+    "licenses": "UNKNOWN"
+  },
+  "npm:tiny-invariant@1.3.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/alexreardon/tiny-invariant",
+    "publisher": "Alex Reardon"
+  },
+  "npm:trim-lines@3.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/trim-lines",
+    "publisher": "Titus Wormer"
+  },
+  "npm:trough@2.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/trough",
+    "publisher": "Titus Wormer"
+  },
+  "npm:tslib@2.8.1": {
+    "licenses": "0BSD",
+    "repository": "https://github.com/Microsoft/tslib",
+    "publisher": "Microsoft Corp."
+  },
+  "npm:typescript@5.9.3": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/microsoft/TypeScript",
+    "publisher": "Microsoft Corp."
+  },
+  "npm:unified@11.0.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/unifiedjs/unified",
+    "publisher": "Titus Wormer"
+  },
+  "npm:unist-util-is@6.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/unist-util-is",
+    "publisher": "Titus Wormer"
+  },
+  "npm:unist-util-position@5.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/unist-util-position",
+    "publisher": "Titus Wormer"
+  },
+  "npm:unist-util-stringify-position@4.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/unist-util-stringify-position",
+    "publisher": "Titus Wormer"
+  },
+  "npm:unist-util-visit-parents@6.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/unist-util-visit-parents",
+    "publisher": "Titus Wormer"
+  },
+  "npm:unist-util-visit@5.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/syntax-tree/unist-util-visit",
+    "publisher": "Titus Wormer"
+  },
+  "npm:use-sync-external-store@1.7.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react"
+  },
+  "npm:usehooks-ts@3.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/juliencrn/usehooks-ts",
+    "publisher": "Julien CARON"
+  },
+  "npm:vfile-message@4.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vfile/vfile-message",
+    "publisher": "Titus Wormer"
+  },
+  "npm:vfile@6.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vfile/vfile",
+    "publisher": "Titus Wormer"
+  },
+  "npm:victory-vendor@37.3.6": {
+    "licenses": "MIT AND ISC",
+    "repository": "https://github.com/FormidableLabs/victory",
+    "publisher": "Formidable"
+  },
+  "npm:zustand@4.5.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/pmndrs/zustand",
+    "publisher": "Paul Henschel"
+  },
+  "npm:zustand@5.0.16": {
+    "licenses": "MIT",
+    "repository": "https://github.com/pmndrs/zustand",
+    "publisher": "Paul Henschel"
+  },
+  "npm:zwitch@2.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/wooorm/zwitch",
+    "publisher": "Titus Wormer"
+  }
+}
