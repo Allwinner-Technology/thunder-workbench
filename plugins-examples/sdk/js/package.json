@@ -1,0 +1,18 @@
+{
+  "name": "@thunder-workbench/plugin-sdk",
+  "version": "2.0.0",
+  "description": "Official Frontend & React SDK for ThunderWorkbench v2 Plugins and Floating Panels",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.js"
+    }
+  }
+}

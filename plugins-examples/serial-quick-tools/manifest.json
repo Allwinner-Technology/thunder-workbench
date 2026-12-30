@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "id": "serial-quick-tools",
+  "name": "Register Inspector & Serial Plotter",
+  "description": "Zero-backend frontend plugin demo for ThunderWorkbench v2: interactive 32-bit register bitfield decoder, real-time serial waveform plotter, quick command macros, and device power controls.",
+  "version": "1.2.0",
+  "icon": "cpu",
+  "ui": {
+    "entry": "web/index.html",
+    "inject_sdk": true
+  },
+  "permissions": [
+    "device.read",
+    "power.control",
+    "serial.read",
+    "serial.write",
+    "storage"
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "main",
+        "title": "Register & Serial Plotter",
+        "entry": "web/index.html",
+        "icon": "cpu",
+        "default_mode": "dock-right",
+        "default_size": {
+          "width": 480,
+          "height": 580
+        },
+        "min_size": {
+          "width": 350,
+          "height": 320
+        },
+        "singleton": true
+      }
+    ],
+    "pages": [
+      {
+        "id": "workspace",
+        "title": "Register & Serial Plotter",
+        "entry": "web/index.html",
+        "icon": "cpu"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-inspector",
+        "title": "Open Register Inspector & Serial Plotter",
+        "description": "Open the 32-bit register decoder, live serial plotter, and quick command pad in a docked or floating panel",
+        "shortcut": "Alt+Shift+R",
+        "panel_id": "main"
+      },
+      {
+        "id": "open-inspector-page",
+        "title": "Open Register Inspector & Serial Plotter (Full Page)",
+        "description": "Open the Register Inspector & Serial Plotter as a full-screen workspace page",
+        "page_id": "workspace"
+      }
+    ],
+    "menus": {
+      "device_toolbar": [
+        {
+          "command": "open-inspector",
+          "title": "Register / Plotter",
+          "icon": "cpu",
+          "tasks": ["shell", "debug", "firmware", "monitor"]
+        }
+      ],
+      "serial_toolbar": [
+        {
+          "command": "open-inspector",
+          "title": "Register Inspector & Serial Plotter",
+          "icon": "cpu"
+        }
+      ],
+      "serial_context": [
+        {
+          "id": "decode-hex",
+          "title": "Decode Selected Register / Hex Value",
+          "panel_id": "main",
+          "event": "serial.selection",
+          "require_selection": true
+        }
+      ]
+    }
+  }
+}

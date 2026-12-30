@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "id": "protocol-toolkit-python",
+  "name": "Protocol Checksum & Log Analyzer (Python)",
+  "description": "Managed Python backend + MCP plugin demo for ThunderWorkbench v2: hex protocol frame CRC/checksum builder, serial crash-log scanner, same-origin reverse proxy, backend-to-host Actuator callbacks, and aggregated MCP tools.",
+  "version": "1.1.0",
+  "icon": "zap",
+  "ui": {
+    "entry": "web/index.html",
+    "inject_sdk": true
+  },
+  "backend": {
+    "mode": "managed",
+    "command": "python3 || python",
+    "args": ["server.py"],
+    "cwd": ".",
+    "health_path": "/health",
+    "mcp_endpoint": "/mcp",
+    "startup_timeout_ms": 15000,
+    "restart_policy": "on_failure"
+  },
+  "permissions": [
+    "device.read",
+    "serial.read",
+    "serial.write",
+    "storage"
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "toolkit",
+        "title": "Protocol & Log Analyzer",
+        "entry": "web/index.html",
+        "icon": "zap",
+        "default_mode": "dock-right",
+        "default_size": {
+          "width": 500,
+          "height": 580
+        },
+        "min_size": {
+          "width": 360,
+          "height": 320
+        },
+        "singleton": true
+      }
+    ],
+    "pages": [
+      {
+        "id": "workspace",
+        "title": "Protocol & Log Analyzer",
+        "entry": "web/index.html",
+        "icon": "zap"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-toolkit",
+        "title": "Open Protocol & Log Analyzer",
+        "description": "Open the Protocol & Log Analyzer panel backed by a managed Python server and MCP provider",
+        "shortcut": "Alt+Shift+P",
+        "panel_id": "toolkit"
+      },
+      {
+        "id": "open-toolkit-page",
+        "title": "Open Protocol & Log Analyzer (Full Page)",
+        "description": "Open the Protocol & Log Analyzer as a full-screen workspace page",
+        "page_id": "workspace"
+      }
+    ],
+    "menus": {
+      "device_toolbar": [
+        {
+          "command": "open-toolkit",
+          "title": "Protocol / Logs",
+          "icon": "zap",
+          "tasks": ["shell", "debug", "logs"]
+        }
+      ],
+      "serial_toolbar": [
+        {
+          "command": "open-toolkit",
+          "title": "Protocol & Log Analyzer",
+          "icon": "zap"
+        }
+      ],
+      "serial_context": [
+        {
+          "id": "analyze-selection",
+          "title": "Verify Hex Frame / Analyze Selected Log",
+          "panel_id": "toolkit",
+          "event": "serial.selection",
+          "require_selection": true
+        }
+      ]
+    }
+  }
+}

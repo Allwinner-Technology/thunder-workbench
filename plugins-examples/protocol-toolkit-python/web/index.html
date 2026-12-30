@@ -1,0 +1,459 @@
+<!doctype html>
+<!--
+  ThunderWorkbench v2 Managed Python Backend + MCP Plugin Demo (`protocol-toolkit-python`)
+  ========================================================================================
+  Unlike a zero-backend plugin, this plugin declares `"backend": { "mode": "managed", ... }`
+  in manifest.json:
+    - ThunderWorkbench allocates a free loopback port and spawns `server.py`.
+    - Frontend code never hardcodes a backend port; it calls `tw.backend.getJson/postJson()`
+      with relative paths, automatically routed through the host same-origin reverse proxy
+      (`/api/plugins/protocol-toolkit-python/backend/*`).
+
+  Key patterns demonstrated here:
+    1. `tw.backend.postJson()` for compute endpoints & structured error handling
+    2. `tw.backend.getJson()` for runtime info, aggregated MCP tool names, and
+       backend-to-host Actuator callbacks (`app.invoke_workbench()`)
+    3. `tw.serial.getHistory()`, `tw.serial.write()`, and smart `serial.selection` routing
+    4. `tw.storage.get/set()` to persist the last valid hex frame across sessions
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protocol &amp; Log Analyzer</title>
+    <style>
+      .pane {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pane.active {
+        display: flex;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .section-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .notice-banner {
+        display: none;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--status-warning);
+        background: var(--surface);
+        color: var(--status-warning);
+        font-size: 12px;
+      }
+      .notice-banner.visible {
+        display: block;
+      }
+      .crc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .crc-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 8px;
+        min-width: 0;
+      }
+      .crc-name {
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+      .crc-val {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-text);
+        word-break: break-all;
+      }
+      .finding-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--status-danger);
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      .tool-card {
+        background: var(--base);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 7px 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .code-pre {
+        margin: 0;
+        padding: 8px;
+        border-radius: 6px;
+        background: var(--base);
+        border: 1px solid var(--border);
+        font-size: 11px;
+        max-height: 150px;
+        overflow: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="tw-subnav">
+      <div class="tw-subnav-tabs">
+        <button type="button" class="tw-subnav-tab tab-btn active" data-tab="crc">Hex Frame &amp; CRC</button>
+        <button type="button" class="tw-subnav-tab tab-btn" data-tab="log">Crash / Log Scanner</button>
+        <button type="button" class="tw-subnav-tab tab-btn" data-tab="backend">Backend &amp; MCP</button>
+      </div>
+      <span id="backend-badge" class="tw-muted" style="font-size: 11px; flex-shrink: 0">Connecting...</span>
+    </nav>
+
+    <div class="tw-container">
+      <div id="standalone-notice" class="notice-banner">
+        Running outside ThunderWorkbench (<code>window.tw</code> is unavailable). Mount this directory via <strong>Plugin Center &rarr; Mount Dev Plugin</strong> to start the managed Python backend and enable the same-origin proxy.
+      </div>
+
+      <!-- =====================================================================
+           Tab 1: Hex Protocol Frame & Multi-Algorithm Checksums (POST /api/checksum)
+           ===================================================================== -->
+      <section id="pane-crc" class="pane active">
+        <div class="section-head">
+          <span class="section-title">Hex Protocol Frame Checksum Builder</span>
+          <button id="btn-calc" type="button" class="tw-btn tw-btn-primary" style="padding: 3px 10px">
+            Calculate
+          </button>
+        </div>
+
+        <textarea
+          id="hex-input"
+          rows="2"
+          class="tw-textarea tw-mono"
+          placeholder="Example: AA 55 01 03 00 00 00 0A"
+        >AA 55 01 03 00 00 00 0A</textarea>
+
+        <div id="crc-grid" class="crc-grid tw-mono"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div class="tw-muted" style="font-size: 11px">Framed output with appended checksum (copy or transmit directly to active serial port):</div>
+          <div class="tw-row" style="flex-wrap: nowrap">
+            <input id="framed-modbus" readonly class="tw-input tw-mono" placeholder="Modbus RTU frame" />
+            <button id="copy-modbus" type="button" class="tw-btn" style="flex-shrink: 0">Copy</button>
+            <button id="send-modbus" type="button" class="tw-btn tw-btn-primary" style="flex-shrink: 0">
+              Send Serial
+            </button>
+          </div>
+          <div class="tw-row" style="flex-wrap: nowrap">
+            <input id="framed-ccitt" readonly class="tw-input tw-mono" placeholder="CCITT Big-Endian frame" />
+            <button id="copy-ccitt" type="button" class="tw-btn" style="flex-shrink: 0">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           Tab 2: Serial Crash / Kernel Panic Log Scanner (POST /api/analyze-log)
+           ===================================================================== -->
+      <section id="pane-log" class="pane">
+        <div class="section-head">
+          <span class="section-title">Serial Error / Kernel Panic Scanner</span>
+          <div class="tw-row" style="gap: 5px">
+            <button id="btn-pull-serial" type="button" class="tw-btn" style="padding: 3px 8px; font-size: 11px">
+              Pull Serial Buffer
+            </button>
+            <button id="btn-scan-log" type="button" class="tw-btn tw-btn-primary" style="padding: 3px 10px; font-size: 11px">
+              Scan Log
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="log-input"
+          rows="4"
+          class="tw-textarea tw-mono"
+          placeholder="Paste serial logs, right-click a selection in Serial Terminal, or click 'Pull Serial Buffer'..."
+        >[   12.401203] mmc0: error -110 whilst initialising SD card
+[   14.882110] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000018
+[   14.890912] PC is at sunxi_uart_irq+0x4c/0x120</textarea>
+
+        <div id="log-summary" class="tw-secondary" style="font-size: 11px">Ready to scan...</div>
+        <div id="findings-list" style="display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto"></div>
+      </section>
+
+      <!-- =====================================================================
+           Tab 3: Managed Backend Runtime, Aggregated MCP Tools & Host Callback
+           ===================================================================== -->
+      <section id="pane-backend" class="pane">
+        <div class="tw-card" style="padding: 10px; display: flex; flex-direction: column; gap: 8px">
+          <div class="section-head">
+            <span class="section-title">Managed Python Backend &amp; MCP Tools</span>
+            <button id="btn-refresh-info" type="button" class="tw-btn" style="padding: 2px 8px; font-size: 11px">
+              Refresh Status
+            </button>
+          </div>
+          <div id="backend-meta-grid" class="crc-grid tw-mono"></div>
+          <div class="tw-muted" style="font-size: 11px">Tools aggregated into the host <code>/mcp</code> endpoint:</div>
+          <div id="mcp-tools-list" style="display: flex; flex-direction: column; gap: 6px"></div>
+        </div>
+
+        <div class="tw-card" style="padding: 10px; display: flex; flex-direction: column; gap: 8px">
+          <div class="section-head">
+            <span class="section-title">Backend-to-Host Actuator Callback Demo</span>
+            <button id="btn-backend-devices" type="button" class="tw-btn tw-btn-primary" style="padding: 2px 9px; font-size: 11px">
+              Query Devices via Python
+            </button>
+          </div>
+          <div class="tw-secondary" style="font-size: 11px">
+            Round-trip: <code>tw.backend.getJson()</code> &rarr; <code>Host Proxy</code> &rarr; <code>server.py</code> &rarr; <code>app.invoke_workbench("get_devices")</code>
+          </div>
+          <pre id="backend-devices-out" class="code-pre tw-mono">Click the button above to test calling the host Actuator API from Python using TW_PLUGIN_KEY.</pre>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      /* =====================================================================
+       * 1. DOM References & Shared Utilities
+       * ===================================================================== */
+      const STORAGE_KEY_LAST_HEX = "lastHexFrame";
+      const hasHostSdk = typeof window.tw !== "undefined";
+
+      const standaloneNotice = document.getElementById("standalone-notice");
+      const backendBadge = document.getElementById("backend-badge");
+      const hexInput = document.getElementById("hex-input");
+      const crcGrid = document.getElementById("crc-grid");
+      const framedModbus = document.getElementById("framed-modbus");
+      const framedCcitt = document.getElementById("framed-ccitt");
+      const logInput = document.getElementById("log-input");
+      const logSummary = document.getElementById("log-summary");
+      const findingsList = document.getElementById("findings-list");
+      const backendMetaGrid = document.getElementById("backend-meta-grid");
+      const mcpToolsList = document.getElementById("mcp-tools-list");
+      const backendDevicesOut = document.getElementById("backend-devices-out");
+
+      function escapeHtml(raw) {
+        return String(raw ?? "").replace(
+          /[&<>"']/g,
+          (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]
+        );
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((btn) =>
+          btn.classList.toggle("active", btn.dataset.tab === tab)
+        );
+        document.querySelectorAll(".pane").forEach((pane) =>
+          pane.classList.toggle("active", pane.id === `pane-${tab}`)
+        );
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) =>
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab))
+      );
+
+      function setBackendStatus(ok, text) {
+        backendBadge.textContent = text;
+        backendBadge.style.color = ok ? "var(--status-success)" : "var(--status-danger)";
+      }
+
+      /* =====================================================================
+       * 2. Tab 1: Call Python Backend POST /api/checksum
+       * ===================================================================== */
+      async function runChecksum() {
+        if (!hasHostSdk) return;
+        try {
+          // tw.backend.postJson() routes through /api/plugins/<id>/backend/api/checksum automatically
+          const res = await window.tw.backend.postJson("/api/checksum", { hex: hexInput.value });
+          setBackendStatus(true, `● Python PID ${res.backend_pid}`);
+
+          const items = [
+            ["CRC16-MODBUS", res.checksums.crc16_modbus],
+            ["CRC16-CCITT", res.checksums.crc16_ccitt],
+            ["CRC32", res.checksums.crc32],
+            ["SUM8", res.checksums.sum8],
+            ["XOR8", res.checksums.xor8],
+            ["LENGTH / ASCII", `${res.byte_length}B · ${res.ascii_preview}`],
+          ];
+          crcGrid.innerHTML = items
+            .map(
+              ([k, v]) =>
+                `<div class="crc-item"><div class="crc-name">${escapeHtml(k)}</div><div class="crc-val">${escapeHtml(v)}</div></div>`
+            )
+            .join("");
+          framedModbus.value = res.framed.modbus_rtu_hex;
+          framedCcitt.value = res.framed.ccitt_be_hex;
+
+          // Persist the last valid hex frame using plugin-scoped KV storage (requires: storage)
+          void window.tw.storage.set(STORAGE_KEY_LAST_HEX, hexInput.value.trim()).catch(() => {});
+        } catch (err) {
+          setBackendStatus(false, "● Backend Error");
+          await window.tw.ui.toast(err.message || String(err), { variant: "error" });
+        }
+      }
+
+      document.getElementById("btn-calc").addEventListener("click", runChecksum);
+      document.getElementById("copy-modbus").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        await window.tw.ui.copyText(framedModbus.value);
+        await window.tw.ui.toast("Copied Modbus RTU frame", { variant: "success" });
+      });
+      document.getElementById("copy-ccitt").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        await window.tw.ui.copyText(framedCcitt.value);
+        await window.tw.ui.toast("Copied CCITT frame", { variant: "success" });
+      });
+      document.getElementById("send-modbus").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        try {
+          // Transmit framed bytes directly to the active serial port (requires: serial.write)
+          const res = await window.tw.serial.write(framedModbus.value + "\n");
+          await window.tw.ui.toast(`Frame sent to ${res.portPath}`, { variant: "success" });
+        } catch (err) {
+          await window.tw.ui.toast(err.message || String(err), { variant: "error" });
+        }
+      });
+
+      /* =====================================================================
+       * 3. Tab 2: Pull Serial Buffer & Call Python Backend POST /api/analyze-log
+       * ===================================================================== */
+      async function runLogScan() {
+        if (!hasHostSdk) return;
+        try {
+          const res = await window.tw.backend.postJson("/api/analyze-log", { text: logInput.value });
+          logSummary.textContent = `Scanned ${res.total_lines} lines — ${res.finding_count} finding(s):`;
+          void window.tw.panel.setBadge(res.finding_count > 0 ? `${res.finding_count} err` : "OK");
+
+          if (res.findings.length === 0) {
+            findingsList.innerHTML = `<div class="tw-muted" style="font-size:12px">No panic, oops, or error patterns detected.</div>`;
+            return;
+          }
+          findingsList.innerHTML = res.findings
+            .map(
+              (f) => `
+              <div class="finding-card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+                  <strong style="color:var(--status-danger)">${escapeHtml(f.category)}</strong>
+                  <span class="tw-muted tw-mono">Line #${escapeHtml(f.line)}</span>
+                </div>
+                <div class="tw-mono" style="word-break:break-all">${escapeHtml(f.content)}</div>
+              </div>`
+            )
+            .join("");
+        } catch (err) {
+          await window.tw.ui.toast(err.message || String(err), { variant: "error" });
+        }
+      }
+
+      document.getElementById("btn-pull-serial").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        try {
+          // Read buffered output from the active serial terminal (requires: serial.read)
+          const hist = await window.tw.serial.getHistory();
+          if (!hist.text) {
+            await window.tw.ui.toast("Active serial buffer is empty", { variant: "info" });
+            return;
+          }
+          logInput.value = hist.text.slice(-12000);
+          await runLogScan();
+        } catch (err) {
+          await window.tw.ui.toast(err.message || String(err), { variant: "warning" });
+        }
+      });
+
+      document.getElementById("btn-scan-log").addEventListener("click", runLogScan);
+
+      /* =====================================================================
+       * 4. Tab 3: Backend Metadata (GET /api/info) & Host Callback Demo
+       * ===================================================================== */
+      async function refreshBackendInfo() {
+        if (!hasHostSdk) return;
+        try {
+          const info = await window.tw.backend.getJson("/api/info");
+          setBackendStatus(true, `● Python PID ${info.pid}`);
+
+          const metaItems = [
+            ["BACKEND PID", String(info.pid)],
+            ["PYTHON", info.python_version],
+            ["ACTUATOR AUTH", info.workbench_auth_ready ? "KEY Ready" : "Standalone"],
+          ];
+          backendMetaGrid.innerHTML = metaItems
+            .map(
+              ([k, v]) =>
+                `<div class="crc-item"><div class="crc-name">${escapeHtml(k)}</div><div class="crc-val">${escapeHtml(v)}</div></div>`
+            )
+            .join("");
+
+          const tools = Array.isArray(info.mcp_tools) ? info.mcp_tools : [];
+          mcpToolsList.innerHTML = tools
+            .map(
+              (t) => `
+              <div class="tool-card">
+                <div class="tw-mono" style="font-size:11px;font-weight:600;color:var(--accent-text)">${escapeHtml(t.aggregated_name)}</div>
+                <div class="tw-secondary" style="font-size:11px">${escapeHtml(t.description)}</div>
+              </div>`
+            )
+            .join("");
+        } catch (err) {
+          setBackendStatus(false, "● Backend Offline");
+          backendMetaGrid.innerHTML = `<div class="tw-muted" style="grid-column:1/-1;font-size:11px">Failed to load backend info: ${escapeHtml(err.message || err)}</div>`;
+        }
+      }
+
+      document.getElementById("btn-refresh-info").addEventListener("click", refreshBackendInfo);
+
+      document.getElementById("btn-backend-devices").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        backendDevicesOut.textContent = "Calling host Actuator 'get_devices' from Python backend...";
+        try {
+          const res = await window.tw.backend.getJson("/api/workbench-devices");
+          backendDevicesOut.textContent = JSON.stringify(res, null, 2);
+        } catch (err) {
+          backendDevicesOut.textContent = `Request failed: ${err.message || err}`;
+        }
+      });
+
+      /* =====================================================================
+       * 5. Lifecycle Initialization & Smart Serial Selection Routing
+       * ===================================================================== */
+      (async () => {
+        if (!hasHostSdk) {
+          standaloneNotice.classList.add("visible");
+          setBackendStatus(false, "Offline Preview");
+          return;
+        }
+
+        await window.tw.ready();
+
+        // Restore last saved hex payload
+        const savedHex = await window.tw.storage.get(STORAGE_KEY_LAST_HEX, null);
+        if (typeof savedHex === "string" && savedHex.trim()) {
+          hexInput.value = savedHex;
+        }
+
+        await Promise.all([refreshBackendInfo(), runChecksum(), runLogScan()]);
+
+        // Smart routing for serial terminal right-click selections:
+        // pure hex byte sequences -> CRC tab; multi-line / text logs -> Log Scanner tab
+        window.tw.onEvent("serial.selection", ({ selection }) => {
+          const trimmed = String(selection || "").trim();
+          const looksLikeHexFrame = /^([0-9a-fA-F]{2}[\s,:-]*){2,}$/.test(trimmed.replace(/0x/gi, ""));
+          if (looksLikeHexFrame) {
+            switchTab("crc");
+            hexInput.value = trimmed;
+            void runChecksum();
+          } else {
+            switchTab("log");
+            logInput.value = trimmed;
+            void runLogScan();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

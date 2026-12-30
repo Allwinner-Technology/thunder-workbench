@@ -1,0 +1,16 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Build & packaged plugin archives
+dist/
+*.zip
+
+# Node & local artifacts
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

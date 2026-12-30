@@ -1,0 +1,915 @@
+<!doctype html>
+<!--
+  ThunderWorkbench v2 Pure-Frontend Plugin Demo (`serial-quick-tools`)
+  ====================================================================
+  When manifest.json declares `"ui": { "entry": "web/index.html", "inject_sdk": true }`,
+  ThunderWorkbench automatically injects two same-origin runtime assets into <head>
+  before serving this HTML file:
+    1. /api/plugins/_runtime/theme.css  -> Syncs host dark/light theme & accent CSS variables
+                                           and provides native `.tw-*` utility classes.
+    2. /api/plugins/_runtime/sdk.js     -> Exposes `window.tw` for postMessage host RPC.
+
+  Core Plugin System v2 APIs demonstrated in this single zero-build file:
+    - Lifecycle & Context : tw.ready(), tw.meta.surface, tw.onContextChange()
+    - Serial Context Menu : tw.onEvent("serial.selection", ...)
+    - Panel Window Control: tw.panel.setBadge(), tw.panel.setMode()
+    - Serial & Device APIs: tw.serial.subscribe(), tw.serial.write(),
+                            tw.serial.listPorts(), tw.devices.list()
+    - Power & Persistence : tw.power.status/on/off(), tw.storage.get/set()
+    - Host UI Helpers     : tw.ui.toast(), tw.ui.copyText(), tw.ui.confirm()
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register &amp; Serial Plotter</title>
+    <style>
+      /* Local layout styles: reference host CSS variables so dark/light themes sync automatically */
+      .tab-pane {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .tab-pane.active {
+        display: flex;
+      }
+      .subnav-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .section-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 2px 0;
+      }
+      .notice-banner {
+        display: none;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--status-warning);
+        background: var(--surface);
+        color: var(--status-warning);
+        font-size: 12px;
+      }
+      .notice-banner.visible {
+        display: block;
+      }
+
+      /* 32-bit register bitfield grid */
+      .bit-grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+      }
+      .bit-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 4px 2px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-primary);
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.12s ease;
+      }
+      .bit-cell:hover {
+        border-color: var(--accent);
+      }
+      .bit-cell.active {
+        background: var(--accent-muted);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+      .bit-idx {
+        font-size: 9px;
+        color: var(--text-muted);
+      }
+      .bit-val {
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* Summary & context key-value cards */
+      .kv-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .kv-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 8px;
+        min-width: 0;
+      }
+      .kv-label {
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+      .kv-value {
+        font-size: 12px;
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      /* Waveform canvas & captured serial lines */
+      canvas#wave-canvas {
+        width: 100%;
+        height: 170px;
+        border-radius: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        display: block;
+      }
+      .serial-tail {
+        max-height: 130px;
+        overflow-y: auto;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 11px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      /* Quick command macros & device list */
+      .cmd-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .device-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 140px;
+        overflow-y: auto;
+      }
+      .device-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: var(--base);
+        border: 1px solid var(--border);
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Native sub-navigation provided by the injected theme.css (.tw-subnav) -->
+    <nav class="tw-subnav">
+      <div class="tw-subnav-tabs">
+        <button type="button" class="tw-subnav-tab tab-btn active" data-tab="reg">Register Decoder</button>
+        <button type="button" class="tw-subnav-tab tab-btn" data-tab="plot">Serial Plotter</button>
+        <button type="button" class="tw-subnav-tab tab-btn" data-tab="pad">Commands &amp; Device</button>
+      </div>
+      <div class="subnav-right">
+        <span id="port-hint" class="tw-muted tw-mono" style="font-size: 11px"></span>
+        <!-- Visible only inside a Panel surface; demonstrates tw.panel.setMode() -->
+        <button
+          id="btn-toggle-mode"
+          type="button"
+          class="tw-btn"
+          style="display: none; padding: 2px 7px; font-size: 11px"
+          title="Switch between floating window and right-docked mode via tw.panel.setMode()"
+        >
+          Float
+        </button>
+      </div>
+    </nav>
+
+    <div class="tw-container">
+      <!-- Shown only when opened directly in a standalone browser outside ThunderWorkbench -->
+      <div id="standalone-notice" class="notice-banner">
+        Running outside ThunderWorkbench (<code>window.tw</code> is unavailable). Register decoding and simulated waveforms work offline; mount this folder via <strong>Plugin Center &rarr; Mount Dev Plugin</strong> to test live serial, device, power, and storage APIs.
+      </div>
+
+      <!-- =====================================================================
+           Tab 1: 32-Bit Register Bitfield Decoder + Serial Selection Receiver
+           ===================================================================== -->
+      <section id="pane-reg" class="tab-pane active">
+        <div class="section-head">
+          <span class="section-title">32-Bit Register / Hex Bitfield Decoder</span>
+          <div class="tw-row" style="gap: 4px">
+            <button id="btn-shl" type="button" class="tw-btn tw-mono" style="padding: 2px 7px; font-size: 11px">&lt;&lt;1</button>
+            <button id="btn-shr" type="button" class="tw-btn tw-mono" style="padding: 2px 7px; font-size: 11px">&gt;&gt;1</button>
+            <button id="btn-inv" type="button" class="tw-btn tw-mono" style="padding: 2px 7px; font-size: 11px">~NOT</button>
+            <button id="copy-hex" type="button" class="tw-btn tw-btn-primary" style="padding: 2px 8px; font-size: 11px">
+              Copy Hex
+            </button>
+          </div>
+        </div>
+
+        <input
+          id="reg-input"
+          class="tw-input tw-mono"
+          value="0x1A2B3C4D"
+          placeholder="Enter 0x1A2B3C4D, decimal, or 0b1010 — or right-click a selection in Serial Terminal"
+        />
+
+        <div class="kv-grid tw-mono">
+          <div class="kv-box">
+            <div class="kv-label">HEX (32-BIT)</div>
+            <div id="val-hex" class="kv-value">0x1A2B3C4D</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">UNSIGNED / SIGNED</div>
+            <div id="val-dec" class="kv-value">0 / 0</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">ASCII BYTES</div>
+            <div id="val-ascii" class="kv-value">.+&lt;M</div>
+          </div>
+        </div>
+
+        <div class="tw-muted" style="font-size: 11px">Click any bit (31..0) to toggle its value:</div>
+        <div id="bit-grid" class="bit-grid tw-mono"></div>
+
+        <div class="tw-row" style="justify-content: space-between">
+          <div class="tw-row" style="gap: 5px">
+            <span class="tw-secondary" style="font-size: 11px">Bitfield Slice [MSB:LSB]</span>
+            <input id="slice-msb" type="number" min="0" max="31" value="15" class="tw-input tw-mono" style="width: 54px; padding: 3px 6px" />
+            <span>:</span>
+            <input id="slice-lsb" type="number" min="0" max="31" value="8" class="tw-input tw-mono" style="width: 54px; padding: 3px 6px" />
+          </div>
+          <span id="slice-out" class="tw-badge tw-mono">= 0x3C (60)</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           Tab 2: Live Serial Stream Subscription (tw.serial.subscribe) & Plotter
+           ===================================================================== -->
+      <section id="pane-plot" class="tab-pane">
+        <div class="section-head">
+          <span class="section-title">Live Serial Waveform Plotter</span>
+          <div class="tw-row" style="gap: 5px">
+            <button id="btn-listen" type="button" class="tw-btn tw-btn-primary" style="padding: 3px 9px; font-size: 11px">
+              Listen Active Port
+            </button>
+            <button id="btn-demo-wave" type="button" class="tw-btn" style="padding: 3px 9px; font-size: 11px">
+              Demo Wave
+            </button>
+            <button id="btn-clear-wave" type="button" class="tw-btn" style="padding: 3px 8px; font-size: 11px">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="tw-row" style="justify-content: space-between; font-size: 11px">
+          <span class="tw-secondary">Auto-parses numeric values (e.g. <code>temp=42.5</code>, <code>adc: 1024</code>)</span>
+          <span id="wave-stat" class="tw-mono tw-badge">Latest: --</span>
+        </div>
+
+        <canvas id="wave-canvas" width="440" height="170"></canvas>
+
+        <div class="tw-muted" style="font-size: 11px">Recent captured serial lines:</div>
+        <div id="serial-tail" class="serial-tail tw-mono">Not listening yet (click "Demo Wave" to preview live plotting and panel badge updates).</div>
+      </section>
+
+      <!-- =====================================================================
+           Tab 3: Quick Commands (tw.serial.write + tw.storage) & Device Controls
+           ===================================================================== -->
+      <section id="pane-pad" class="tab-pane">
+        <!-- Host context, device listing & power control (device.read, serial.read, power.control) -->
+        <div class="tw-card" style="padding: 10px; display: flex; flex-direction: column; gap: 8px">
+          <div class="section-head">
+            <span class="section-title">Host Context &amp; Devices</span>
+            <div class="tw-row" style="gap: 4px">
+              <button id="btn-refresh-devices" type="button" class="tw-btn" style="padding: 2px 8px; font-size: 11px">
+                Refresh
+              </button>
+              <button id="btn-pwr-status" type="button" class="tw-btn" style="padding: 2px 8px; font-size: 11px">
+                Power?
+              </button>
+              <button id="btn-pwr-on" type="button" class="tw-btn tw-btn-primary" style="padding: 2px 8px; font-size: 11px">
+                Power ON
+              </button>
+              <button id="btn-pwr-off" type="button" class="tw-btn tw-btn-danger" style="padding: 2px 8px; font-size: 11px">
+                Power OFF
+              </button>
+            </div>
+          </div>
+
+          <div class="kv-grid">
+            <div class="kv-box">
+              <div class="kv-label">ACTIVE DEVICE</div>
+              <div id="ctx-device" class="kv-value">None</div>
+            </div>
+            <div class="kv-box">
+              <div class="kv-label">ACTIVE SERIAL</div>
+              <div id="ctx-port" class="kv-value tw-mono">--</div>
+            </div>
+            <div class="kv-box">
+              <div class="kv-label">SURFACE / THEME</div>
+              <div id="ctx-surface" class="kv-value tw-mono">--</div>
+            </div>
+          </div>
+
+          <div id="device-list" class="device-list">
+            <div class="tw-muted" style="font-size: 11px">Click "Refresh" to call tw.devices.list() and tw.serial.listPorts().</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Quick command macros persisted via tw.storage -->
+        <div class="section-head">
+          <span class="section-title">Serial Quick Commands (Auto-Saved via tw.storage)</span>
+          <div class="tw-row" style="gap: 4px">
+            <button id="reset-cmds" type="button" class="tw-btn" style="padding: 2px 8px; font-size: 11px">
+              Reset
+            </button>
+            <button id="add-cmd" type="button" class="tw-btn tw-btn-primary" style="padding: 2px 8px; font-size: 11px">
+              + Add
+            </button>
+          </div>
+        </div>
+        <div id="cmd-list" style="display: flex; flex-direction: column; gap: 6px"></div>
+      </section>
+    </div>
+
+    <script>
+      /* =====================================================================
+       * 1. Defaults, Runtime State & DOM References
+       * ===================================================================== */
+      const DEFAULT_COMMANDS = [
+        { label: "Kernel", cmd: "uname -a" },
+        { label: "Memory", cmd: "cat /proc/meminfo | head -n 6" },
+        { label: "Uptime", cmd: "uptime" },
+        { label: "dmesg", cmd: "dmesg | tail -n 15" },
+      ];
+
+      const STORAGE_KEY_COMMANDS = "quickCommands";
+      const STORAGE_KEY_LAST_REG = "lastRegisterHex";
+
+      let currentVal = 0x1a2b3c4d >>> 0;
+      let commands = DEFAULT_COMMANDS.map((item) => ({ ...item }));
+      let samples = [];
+      let recentLines = [];
+      let lineBuffer = "";
+      let unsubscribeSerial = null;
+      let demoTimer = null;
+      let demoPhase = 0;
+      let currentPanelMode = "dock-right";
+
+      const hasHostSdk = typeof window.tw !== "undefined";
+
+      const standaloneNotice = document.getElementById("standalone-notice");
+      const portHint = document.getElementById("port-hint");
+      const btnToggleMode = document.getElementById("btn-toggle-mode");
+      const regInput = document.getElementById("reg-input");
+      const valHex = document.getElementById("val-hex");
+      const valDec = document.getElementById("val-dec");
+      const valAscii = document.getElementById("val-ascii");
+      const bitGrid = document.getElementById("bit-grid");
+      const sliceMsb = document.getElementById("slice-msb");
+      const sliceLsb = document.getElementById("slice-lsb");
+      const sliceOut = document.getElementById("slice-out");
+      const cmdList = document.getElementById("cmd-list");
+      const waveCanvas = document.getElementById("wave-canvas");
+      const waveStat = document.getElementById("wave-stat");
+      const serialTail = document.getElementById("serial-tail");
+      const btnListen = document.getElementById("btn-listen");
+      const btnDemoWave = document.getElementById("btn-demo-wave");
+      const ctxDevice = document.getElementById("ctx-device");
+      const ctxPort = document.getElementById("ctx-port");
+      const ctxSurface = document.getElementById("ctx-surface");
+      const deviceList = document.getElementById("device-list");
+
+      /* =====================================================================
+       * 2. Shared Utilities (HTML Escaping, Host Notifications, Parsing)
+       * ===================================================================== */
+      function escapeHtml(raw) {
+        return String(raw ?? "").replace(
+          /[&<>"']/g,
+          (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]
+        );
+      }
+
+      /** Show a native host toast when inside ThunderWorkbench, or fall back to console.log */
+      async function notify(message, variant = "info") {
+        if (hasHostSdk) {
+          await window.tw.ui.toast(message, { variant });
+        } else {
+          console.log(`[${variant}] ${message}`);
+        }
+      }
+
+      /** Update the panel titlebar badge (safe no-op when rendered inside a full Page) */
+      function setPanelBadge(text) {
+        if (hasHostSdk) {
+          void window.tw.panel.setBadge(text);
+        }
+      }
+
+      function activateTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((btn) =>
+          btn.classList.toggle("active", btn.dataset.tab === tab)
+        );
+        document.querySelectorAll(".tab-pane").forEach((pane) =>
+          pane.classList.toggle("active", pane.id === `pane-${tab}`)
+        );
+        if (tab === "plot") drawWaveform();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+      });
+
+      function parseFirstNumber(raw) {
+        const text = String(raw || "").trim();
+        if (!text) return null;
+        const hexMatch = text.match(/0x[0-9a-fA-F]+/);
+        if (hexMatch) return Number.parseInt(hexMatch[0], 16) >>> 0;
+        const binMatch = text.match(/0b[01]+/);
+        if (binMatch) return Number.parseInt(binMatch[0].slice(2), 2) >>> 0;
+        if (/^[0-9a-fA-F]{8}$/.test(text)) return Number.parseInt(text, 16) >>> 0;
+        const decMatch = text.match(/-?\d+/);
+        if (decMatch) return Number.parseInt(decMatch[0], 10) >>> 0;
+        return null;
+      }
+
+      function toPrintableAscii(u32) {
+        const bytes = [(u32 >>> 24) & 0xff, (u32 >>> 16) & 0xff, (u32 >>> 8) & 0xff, u32 & 0xff];
+        return bytes.map((b) => (b >= 32 && b <= 126 ? String.fromCharCode(b) : ".")).join("");
+      }
+
+      function formatHex32(u32) {
+        return "0x" + (u32 >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      }
+
+      /* =====================================================================
+       * 3. Tab 1: Interactive 32-Bit Register Bitfield Decoder
+       * ===================================================================== */
+      function syncInputFromVal() {
+        regInput.value = formatHex32(currentVal);
+      }
+
+      function persistLastReg() {
+        if (hasHostSdk) {
+          void window.tw.storage.set(STORAGE_KEY_LAST_REG, formatHex32(currentVal)).catch(() => {});
+        }
+      }
+
+      function renderRegister() {
+        const hex = formatHex32(currentVal);
+        const signed = currentVal | 0;
+        valHex.textContent = hex;
+        valDec.textContent = `${currentVal} / ${signed}`;
+        valAscii.textContent = toPrintableAscii(currentVal);
+
+        bitGrid.innerHTML = "";
+        for (let bit = 31; bit >= 0; bit -= 1) {
+          const on = ((currentVal >>> bit) & 1) === 1;
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = `bit-cell ${on ? "active" : ""}`;
+          cell.innerHTML = `<span class="bit-idx">${bit}</span><span class="bit-val">${on ? 1 : 0}</span>`;
+          cell.addEventListener("click", () => {
+            currentVal = (currentVal ^ (1 << bit)) >>> 0;
+            syncInputFromVal();
+            renderRegister();
+            persistLastReg();
+          });
+          bitGrid.appendChild(cell);
+        }
+
+        const msb = Math.min(31, Math.max(0, Number(sliceMsb.value) || 0));
+        const lsb = Math.min(msb, Math.max(0, Number(sliceLsb.value) || 0));
+        const width = msb - lsb + 1;
+        const mask = width >= 32 ? 0xffffffff : ((1 << width) - 1) >>> 0;
+        const sliced = ((currentVal >>> lsb) & mask) >>> 0;
+        sliceOut.textContent = `= 0x${sliced.toString(16).toUpperCase()} (${sliced} / 0b${sliced.toString(2)})`;
+      }
+
+      document.getElementById("btn-shl").addEventListener("click", () => {
+        currentVal = (currentVal << 1) >>> 0;
+        syncInputFromVal();
+        renderRegister();
+        persistLastReg();
+      });
+      document.getElementById("btn-shr").addEventListener("click", () => {
+        currentVal = (currentVal >>> 1) >>> 0;
+        syncInputFromVal();
+        renderRegister();
+        persistLastReg();
+      });
+      document.getElementById("btn-inv").addEventListener("click", () => {
+        currentVal = (~currentVal) >>> 0;
+        syncInputFromVal();
+        renderRegister();
+        persistLastReg();
+      });
+
+      regInput.addEventListener("input", () => {
+        const parsed = parseFirstNumber(regInput.value);
+        if (parsed !== null) {
+          currentVal = parsed;
+          renderRegister();
+          persistLastReg();
+        }
+      });
+      sliceMsb.addEventListener("input", renderRegister);
+      sliceLsb.addEventListener("input", renderRegister);
+
+      document.getElementById("copy-hex").addEventListener("click", async () => {
+        if (hasHostSdk) {
+          await window.tw.ui.copyText(valHex.textContent);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(valHex.textContent);
+        }
+        await notify(`Copied ${valHex.textContent}`, "success");
+      });
+
+      /* =====================================================================
+       * 4. Tab 2: Live Serial Stream Subscription & Canvas Waveform Plotter
+       * ===================================================================== */
+      function pushSampleLine(line) {
+        const clean = line.replace(/\x1b\[[0-9;]*m/g, "").trim();
+        if (!clean) return;
+        recentLines.push(clean);
+        if (recentLines.length > 8) recentLines.shift();
+        serialTail.textContent = recentLines.join("\n");
+
+        const kvMatch = clean.match(/(?:=|:)\s*(-?\d+(?:\.\d+)?)/) || clean.match(/(-?\d+(?:\.\d+)?)/);
+        if (kvMatch) {
+          const num = Number.parseFloat(kvMatch[1]);
+          if (Number.isFinite(num)) {
+            samples.push(num);
+            if (samples.length > 80) samples.shift();
+            const formatted = Number.isInteger(num) ? String(num) : num.toFixed(2);
+            waveStat.textContent = `Latest: ${formatted} (${samples.length} pts)`;
+            // Keep the latest metric visible in the panel badge (including when minimized)
+            setPanelBadge(formatted);
+            drawWaveform();
+          }
+        }
+      }
+
+      function drawWaveform() {
+        const ctx2d = waveCanvas.getContext("2d");
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        // Read live CSS tokens synced from the host so theme/accent changes apply immediately
+        const styles = getComputedStyle(document.documentElement);
+        const accent = styles.getPropertyValue("--accent").trim() || "#2563eb";
+        const border = styles.getPropertyValue("--border").trim() || "#27272a";
+        const muted = styles.getPropertyValue("--text-muted").trim() || "#71717a";
+
+        ctx2d.clearRect(0, 0, w, h);
+        ctx2d.strokeStyle = border;
+        ctx2d.lineWidth = 1;
+        for (let i = 1; i < 4; i += 1) {
+          const gy = (h / 4) * i;
+          ctx2d.beginPath();
+          ctx2d.moveTo(0, gy);
+          ctx2d.lineTo(w, gy);
+          ctx2d.stroke();
+        }
+
+        if (samples.length < 2) {
+          ctx2d.fillStyle = muted;
+          ctx2d.font = "12px sans-serif";
+          ctx2d.fillText("Waiting for numeric samples...", 16, h / 2);
+          return;
+        }
+
+        let min = Math.min(...samples);
+        let max = Math.max(...samples);
+        if (max === min) {
+          max += 1;
+          min -= 1;
+        }
+        const pad = 16;
+        const plotH = h - pad * 2;
+
+        ctx2d.strokeStyle = accent;
+        ctx2d.lineWidth = 2;
+        ctx2d.beginPath();
+        samples.forEach((val, idx) => {
+          const x = (idx / (samples.length - 1)) * (w - 16) + 8;
+          const y = pad + plotH - ((val - min) / (max - min)) * plotH;
+          if (idx === 0) ctx2d.moveTo(x, y);
+          else ctx2d.lineTo(x, y);
+        });
+        ctx2d.stroke();
+
+        ctx2d.fillStyle = muted;
+        ctx2d.font = "10px monospace";
+        ctx2d.fillText(`max: ${max.toFixed(1)}`, 8, 12);
+        ctx2d.fillText(`min: ${min.toFixed(1)}`, 8, h - 5);
+      }
+
+      btnListen.addEventListener("click", async () => {
+        if (!hasHostSdk) {
+          await notify("Mount this plugin inside ThunderWorkbench to listen to a live serial port", "warning");
+          return;
+        }
+        if (unsubscribeSerial) {
+          unsubscribeSerial();
+          unsubscribeSerial = null;
+          btnListen.textContent = "Listen Active Port";
+          return;
+        }
+        try {
+          // Requires permission: serial.read. Omitting portPath subscribes to the active serial port.
+          unsubscribeSerial = await window.tw.serial.subscribe(({ text }) => {
+            lineBuffer += text;
+            const parts = lineBuffer.split(/\r?\n/);
+            lineBuffer = parts.pop() || "";
+            for (const line of parts) pushSampleLine(line);
+          });
+          btnListen.textContent = "Stop Listening";
+          await notify(`Listening on ${window.tw.context.portPath}`, "success");
+        } catch (err) {
+          await notify(err.message || "No active serial port available. Try Demo Wave instead.", "warning");
+        }
+      });
+
+      btnDemoWave.addEventListener("click", () => {
+        if (demoTimer) {
+          clearInterval(demoTimer);
+          demoTimer = null;
+          btnDemoWave.textContent = "Demo Wave";
+          return;
+        }
+        btnDemoWave.textContent = "Stop Demo";
+        demoTimer = setInterval(() => {
+          demoPhase += 0.28;
+          const val = 55 + Math.sin(demoPhase) * 18 + (Math.random() - 0.5) * 4;
+          pushSampleLine(`[sensor] soc_temp=${val.toFixed(2)}C`);
+        }, 180);
+      });
+
+      document.getElementById("btn-clear-wave").addEventListener("click", () => {
+        samples = [];
+        recentLines = [];
+        waveStat.textContent = "Latest: --";
+        serialTail.textContent = "Cleared.";
+        setPanelBadge(null);
+        drawWaveform();
+      });
+
+      /* =====================================================================
+       * 5. Tab 3: Device Context, Power Control & Persistent Quick Commands
+       * ===================================================================== */
+      async function refreshDevicesAndPorts() {
+        if (!hasHostSdk) return;
+        try {
+          // Demonstrates device.read (tw.devices.list) and serial.read (tw.serial.listPorts)
+          const [rawDevices, portInfo] = await Promise.all([
+            window.tw.devices.list(),
+            window.tw.serial.listPorts(),
+          ]);
+          const devices = Array.isArray(rawDevices)
+            ? rawDevices
+            : Array.isArray(rawDevices?.devices)
+              ? rawDevices.devices
+              : [];
+
+          if (devices.length === 0) {
+            deviceList.innerHTML = `<div class="tw-muted" style="font-size:11px">No devices configured in workspace (active port: ${escapeHtml(portInfo?.activePortPath || "none")}).</div>`;
+            return;
+          }
+
+          const connectedSet = new Set(
+            (portInfo?.devicePorts || []).filter((p) => p.isConnected).map((p) => p.portPath)
+          );
+
+          deviceList.innerHTML = devices
+            .map((dev) => {
+              const ports = Array.isArray(dev.ports) ? dev.ports : [];
+              const portSummary = ports.length
+                ? ports
+                    .map((p) => `${p.port_path}${connectedSet.has(p.port_path) ? " [open]" : ""}`)
+                    .join(", ")
+                : "no serial ports";
+              return `
+                <div class="device-item">
+                  <div style="min-width:0">
+                    <strong>${escapeHtml(dev.name || dev.id)}</strong>
+                    <span class="tw-muted tw-mono" style="margin-left:6px">${escapeHtml(portSummary)}</span>
+                  </div>
+                  <span class="tw-badge tw-mono">${escapeHtml(dev.power_channel || "no power relay")}</span>
+                </div>`;
+            })
+            .join("");
+        } catch (err) {
+          await notify(err.message || String(err), "error");
+        }
+      }
+
+      document.getElementById("btn-refresh-devices").addEventListener("click", refreshDevicesAndPorts);
+
+      document.getElementById("btn-pwr-status").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        try {
+          // Requires permission: power.control
+          const status = await window.tw.power.status();
+          await notify(`Power status: ${JSON.stringify(status)}`, "info");
+        } catch (err) {
+          await notify(err.message || String(err), "error");
+        }
+      });
+
+      document.getElementById("btn-pwr-on").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        try {
+          await window.tw.power.on();
+          await notify("Device powered ON", "success");
+        } catch (err) {
+          await notify(err.message || String(err), "error");
+        }
+      });
+
+      document.getElementById("btn-pwr-off").addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        // Demonstrates tw.ui.confirm() confirmation prompt before a destructive action
+        const ok = await window.tw.ui.confirm({
+          title: "Confirm Power OFF",
+          message: "Turn off the power relay for the currently active device?",
+        });
+        if (!ok) return;
+        try {
+          await window.tw.power.off();
+          await notify("Device powered OFF", "info");
+        } catch (err) {
+          await notify(err.message || String(err), "error");
+        }
+      });
+
+      async function saveCommands() {
+        if (hasHostSdk) {
+          // Requires permission: storage -> persisted to <data-dir>/plugin-data/serial-quick-tools/storage.json
+          await window.tw.storage.set(STORAGE_KEY_COMMANDS, commands);
+        }
+      }
+
+      function renderCommands() {
+        cmdList.innerHTML = "";
+        commands.forEach((entry, idx) => {
+          const row = document.createElement("div");
+          row.className = "cmd-item";
+          row.innerHTML = `
+            <input class="tw-input" style="width: 92px; flex-shrink: 0" value="${escapeHtml(entry.label)}" placeholder="Label" />
+            <input class="tw-input tw-mono" value="${escapeHtml(entry.cmd)}" placeholder="Serial command..." />
+            <button type="button" class="tw-btn tw-btn-primary" style="flex-shrink: 0">Send</button>
+            <button type="button" class="tw-btn tw-btn-danger" style="padding: 5px 8px; flex-shrink: 0">&times;</button>
+          `;
+          const [labelEl, cmdEl, sendBtn, delBtn] = row.children;
+          labelEl.addEventListener("change", () => {
+            commands[idx].label = labelEl.value;
+            void saveCommands();
+          });
+          cmdEl.addEventListener("change", () => {
+            commands[idx].cmd = cmdEl.value;
+            void saveCommands();
+          });
+          sendBtn.addEventListener("click", async () => {
+            if (!hasHostSdk) {
+              await notify("Mount this plugin inside ThunderWorkbench to write to serial ports", "warning");
+              return;
+            }
+            try {
+              // Requires permission: serial.write. Omitting portPath targets the active serial port.
+              const res = await window.tw.serial.write(cmdEl.value + "\n");
+              await notify(`Sent to ${res.portPath}`, "success");
+            } catch (err) {
+              await notify(err.message || String(err), "error");
+            }
+          });
+          delBtn.addEventListener("click", () => {
+            commands.splice(idx, 1);
+            renderCommands();
+            void saveCommands();
+          });
+          cmdList.appendChild(row);
+        });
+      }
+
+      document.getElementById("add-cmd").addEventListener("click", () => {
+        commands.push({ label: "New Cmd", cmd: "" });
+        renderCommands();
+        void saveCommands();
+      });
+
+      document.getElementById("reset-cmds").addEventListener("click", async () => {
+        commands = DEFAULT_COMMANDS.map((item) => ({ ...item }));
+        renderCommands();
+        await saveCommands();
+        await notify("Restored default quick commands", "info");
+      });
+
+      /* =====================================================================
+       * 6. Panel Mode Toggle & Host SDK Lifecycle Initialization
+       * ===================================================================== */
+      function updateModeButton(mode) {
+        currentPanelMode = mode || "dock-right";
+        btnToggleMode.textContent = currentPanelMode === "floating" ? "Dock Right" : "Float";
+      }
+
+      btnToggleMode.addEventListener("click", async () => {
+        if (!hasHostSdk) return;
+        const nextMode = currentPanelMode === "floating" ? "dock-right" : "floating";
+        await window.tw.panel.setMode(nextMode);
+        updateModeButton(nextMode);
+      });
+
+      function renderContext(ctx) {
+        portHint.textContent = ctx.portPath || "";
+        ctxDevice.textContent = ctx.device?.name || ctx.deviceId || "None";
+        ctxPort.textContent = ctx.portPath || "--";
+        const surface = hasHostSdk ? window.tw.meta.surface : "standalone";
+        ctxSurface.textContent = `${surface} · ${ctx.theme || "dark"}`;
+        if (hasHostSdk && window.tw.meta.surface === "panel") {
+          btnToggleMode.style.display = "inline-flex";
+          updateModeButton(window.tw.meta.panelMode);
+        } else {
+          btnToggleMode.style.display = "none";
+        }
+        drawWaveform();
+      }
+
+      // Clean up live subscriptions and timers when the iframe unloads
+      window.addEventListener("beforeunload", () => {
+        if (unsubscribeSerial) unsubscribeSerial();
+        if (demoTimer) clearInterval(demoTimer);
+      });
+
+      (async () => {
+        renderRegister();
+        renderCommands();
+        drawWaveform();
+
+        if (!hasHostSdk) {
+          standaloneNotice.classList.add("visible");
+          renderContext({ theme: "dark", device: null, portPath: null });
+          return;
+        }
+
+        // 1) Complete postMessage handshake with the host and receive initial context
+        const ctx = await window.tw.ready();
+        renderContext(ctx);
+
+        // 2) React whenever the user switches device, active serial port, theme, or accent color
+        window.tw.onContextChange(renderContext);
+
+        // 3) Restore persisted state from plugin-scoped KV storage
+        const [savedCommands, savedReg] = await Promise.all([
+          window.tw.storage.get(STORAGE_KEY_COMMANDS, null),
+          window.tw.storage.get(STORAGE_KEY_LAST_REG, null),
+        ]);
+        if (Array.isArray(savedCommands) && savedCommands.length > 0) {
+          commands = savedCommands;
+          renderCommands();
+        }
+        if (typeof savedReg === "string") {
+          const parsed = parseFirstNumber(savedReg);
+          if (parsed !== null) {
+            currentVal = parsed;
+            syncInputFromVal();
+            renderRegister();
+          }
+        }
+
+        // 4) Handle text forwarded from the serial terminal right-click menu (`serial_context`)
+        window.tw.onEvent("serial.selection", ({ selection }) => {
+          activateTab("reg");
+          const parsed = parseFirstNumber(selection);
+          if (parsed !== null) {
+            currentVal = parsed;
+            syncInputFromVal();
+            renderRegister();
+            persistLastReg();
+            setPanelBadge(formatHex32(currentVal));
+          } else {
+            regInput.value = selection;
+          }
+        });
+
+        // 5) Load initial workspace device summary
+        void refreshDevicesAndPorts();
+      })();
+    </script>
+  </body>
+</html>
